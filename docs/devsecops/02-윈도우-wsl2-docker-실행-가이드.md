@@ -54,3 +54,13 @@ Windows 에서 리눅스 도구를 쓰는 가장 간단한 방법이 WSL2 이고
 | 내 역할 | Windows 로컬 개발 환경(WSL2, Docker) 구축 및 점검 스크립트 실행 |
 | 결과 | 비용 없이 재현 가능한 로컬 점검 환경 확보 |
 | 수치 | 실제 실행 후 소요 시간과 발견 건수로 보완 |
+
+## 8. 진행 상황
+
+| 날짜 | 단계 | 상태 | 메모 |
+|---|---|---|---|
+| 2026-10-20 | 1. wsl --install -d Ubuntu-24.04 | 완료 | 사용자 보고로 기록. 재부팅과 Ubuntu 계정 설정까지 했는지는 다음에 확인 |
+| | 2. wsl -l -v 로 VERSION 2 확인 | 대기 | |
+| | 3 ~ 5. Docker Desktop 설치와 WSL integration, hello-world 확인 | 대기 | |
+| | 6. .wslconfig 메모리 지정 | 대기 | |
+| | 7 ~ 10. scan.sh 받아 실행하고 summary.md 확인 | 대기 | |
