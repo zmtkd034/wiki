@@ -16,3 +16,6 @@
 | Container | Docker / Kubernetes | | |
 | Linux | 쉘 / 네트워크 / 권한 | | |
 | Monitoring | Prometheus / Grafana | | |
+| GitHub | 비공개 저장소 / 학습 위키 구성 | 입문 | [docs/github/01](docs/github/01-비공개-저장소-학습위키-구성.md) (2026-10-20) |
+| Git | .gitignore 비밀 정보 관리 | 입문 | [docs/git/01](docs/git/01-gitignore-비밀정보-관리.md) (2026-10-20) |
+| Security | 오픈소스 보안 도구 조사(PentAGI) | 입문 | [docs/security/01](docs/security/01-pentagi-오픈소스-조사.md) (2026-10-20) |
