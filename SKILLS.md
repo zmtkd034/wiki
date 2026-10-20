@@ -21,3 +21,4 @@
 | Security | 오픈소스 보안 도구 조사(PentAGI) | 입문 | [docs/security/01](docs/security/01-pentagi-오픈소스-조사.md) (2026-10-20) |
 | DevSecOps | 오픈소스 코드 점검 파이프라인(gitleaks, trivy, semgrep, hadolint) | 입문 | [projects/2026-10-20-pentagi-코드-점검](projects/2026-10-20-pentagi-코드-점검/README.md) (2026-10-20, 실행 전) |
 | DevSecOps | 점검 서버 구축(EC2, Ubuntu, Docker, WSL2) | 입문 | [docs/devsecops/01](docs/devsecops/01-점검-서버-구축-가이드.md) (2026-10-20, 실행 전) |
+| DevSecOps | Windows(WSL2 + Docker)에서 점검 스크립트 실행 | 입문 | [docs/devsecops/02](docs/devsecops/02-윈도우-wsl2-docker-실행-가이드.md) (2026-10-20, 실행 전) |
