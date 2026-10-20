@@ -1,0 +1,14 @@
+# 비밀 정보 (절대 커밋 금지)
+*.pem
+*.key
+.env
+.env.*
+*.tfstate
+*.tfstate.*
+.terraform/
+credentials
+*.secret
+
+# 기타
+.DS_Store
+Thumbs.db
