@@ -11,11 +11,12 @@
 | 01 | IP 주소 체계 / 넷마스크 / CIDR / 서브네팅 / 경로 요약 / NAT / 스위치 MAC 테이블 | 완료 | [01-ip-주소와-서브네팅.md](./01-ip-주소와-서브네팅.md) |
 | 02 | [강의 1장] 네트워크 기초와 TCP/IP (공부 노트 + 자기 점검 문제) | 완료 | [02-네트워크-기초와-tcp-ip.md](./02-네트워크-기초와-tcp-ip.md) |
 | 03 | [강의 2~6장] 스위칭 · VLAN · STP · 라우팅 · OSPF · BGP · Enterprise 설계 (공부 노트 + 문제 25개) | 완료 | [03-강의-2-6장-스위칭-라우팅-설계.md](./03-강의-2-6장-스위칭-라우팅-설계.md) |
-| 04 | [실습] VLAN / Trunk / Router-on-a-Stick | 예정 | |
-| 05 | [실습] Rapid PVST+ 루트 지정과 장애 전환 | 예정 | |
-| 06 | [실습] 정적 라우팅 / OSPF / eBGP | 예정 | |
-| 07 | NAT · DHCP · DNS · ACL | 예정 | |
-| 08 | TCP / UDP 통신 분석 (3-Way Handshake) | 예정 | |
+| 04 | [실습 2026-10-26] 정적 라우팅 · 게이트웨이 · VLAN 분리 (Packet Tracer 3개) | 완료 | [04-실습-2026-10-26-정적라우팅-vlan.md](./04-실습-2026-10-26-정적라우팅-vlan.md) |
+| 05 | [실습] Trunk / Router-on-a-Stick | 예정 | |
+| 06 | [실습] Rapid PVST+ 루트 지정과 장애 전환 | 예정 | |
+| 07 | [실습] OSPF / eBGP | 예정 | |
+| 08 | NAT · DHCP · DNS · ACL | 예정 | |
+| 09 | TCP / UDP 통신 분석 (3-Way Handshake) | 예정 | |
 
 ## 주의
 
