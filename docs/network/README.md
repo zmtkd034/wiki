@@ -18,6 +18,7 @@
 | 08 | NAT · DHCP · DNS · ACL | 예정 | |
 | 09 | TCP / UDP 통신 분석 (3-Way Handshake) | 예정 | |
 | 10 | [강의 2장] Ethernet Switching과 VLAN (공부 노트 + 문제 22개, Native VLAN 보안·더블 태깅·MTU 심화) — 2026-10-27 | 완료 | [10-강의-2장-이더넷-스위칭과-vlan.md](./10-강의-2장-이더넷-스위칭과-vlan.md) |
+| 11 | [강의 3장] STP와 Switching 안정화 (공부 노트 + 문제 24개, RSTP·PVST+·MSTP 심화) — 2026-10-27 | 완료 | [11-강의-3장-stp와-스위칭-안정화.md](./11-강의-3장-stp와-스위칭-안정화.md) |
 
 ## 주의
 
