@@ -263,6 +263,31 @@ chown -R admin1:admin1 폴더 # 폴더 안 전부 (-R)
 
 > 🔬 **보안 관점**: 비밀키·설정 파일 권한이 너무 열려 있으면 취약점이다. 예) SSH 개인키는 `600`(소유자만 읽기)이어야 하고, 더 열려 있으면 SSH가 아예 거부한다. "권한이 곧 접근 통제"다. (1장 기밀성·접근 통제와 직결)
 
+### 특수 권한 (SetUID · SetGID · Sticky bit)
+
+| 이름 | 숫자 | 설정 | 표시 위치 | 뜻 | 대표 예 |
+|---|---|---|---|---|---|
+| SetUID | 4000 | `chmod u+s` | 소유자 x 자리 `s` | 실행하는 동안 **파일 소유자** 권한으로 실행 | `/usr/bin/passwd` (`-rwsr-xr-x`) |
+| SetGID | 2000 | `chmod g+s` | 그룹 x 자리 `s` | 파일: 실행하는 동안 **파일 그룹** 권한으로 실행 / 폴더: 안에서 만든 파일이 **폴더 그룹을 물려받음** | 팀 공유 폴더 (`drwxrwsr-x`) |
+| Sticky bit | 1000 | `chmod +t` | 기타 x 자리 `t` | 폴더에 설정. 파일 생성은 누구나, **삭제·이름 변경은 그 파일 소유자(또는 폴더 소유자, root)만** | `/tmp` (`drwxrwxrwt`) |
+
+~~~
+chmod 4755 파일   # SetUID + rwxr-xr-x
+chmod 2775 폴더   # SetGID + rwxrwxr-x
+chmod 1777 폴더   # Sticky + rwxrwxrwx
+~~~
+
+> 💡 `passwd`가 대표 예. 일반 사용자가 비밀번호를 바꾸려면 root만 쓸 수 있는 `/etc/shadow`를 고쳐야 하는데, `passwd`가 root 소유 + SetUID라서 실행하는 동안만 root 권한을 빌려 쓴다.
+
+> 💡 대문자 `S` · `T`가 보이면 특수 권한은 걸려 있는데 **실행 권한(x)이 없다**는 뜻. 예) `-rwSr--r--`는 SetUID가 사실상 의미 없음.
+
+> 🔬 **보안 관점**: root 소유 SetUID 프로그램에 취약점이 있으면 일반 사용자가 root가 될 수 있다(**권한 상승**). 그래서 점검할 때 SetUID 파일 목록부터 뽑아 본다.
+
+~~~
+find / -perm -4000 -type f 2>/dev/null   # SetUID 파일 찾기
+find / -perm -2000 -type f 2>/dev/null   # SetGID 파일 찾기
+~~~
+
 ---
 
 ## 🔬 10. 패키지 설치와 관리 (apt)
