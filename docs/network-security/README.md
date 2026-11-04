@@ -20,6 +20,7 @@
 | 1 | [01-보안-1장-네트워크-보안-개요와-위협-모델.md](./01-보안-1장-네트워크-보안-개요와-위협-모델.md) | 이후 모든 장(VPN·Nmap·Wireshark·취약점 진단·ACL·NAT·DMZ)의 기초 단어 |
 | 2 | [02-보안-2장-ubuntu-linux-기초.md](./02-보안-2장-ubuntu-linux-기초.md) | 모든 실습의 바탕이 되는 리눅스 기본기 (경로·권한·서비스·로그) |
 | 3 | [03-보안-3장-암호화와-pki-및-tls-기초.md](./03-보안-3장-암호화와-pki-및-tls-기초.md) | 모든 암호 통신(VPN·HTTPS·SSH)의 기초. 암호화·서명·인증서·TLS를 모르면 4장 VPN이 안 읽힌다 |
+| 4 | [04-보안-4장-ipsec과-site-to-site-vpn.md](./04-보안-4장-ipsec과-site-to-site-vpn.md) | 3장 암호화를 실제 네트워크에 적용. 본사↔지사 VPN 구축과 "터널은 UP인데 안 됨" 장애 분석 |
 
 각 노트 맨 위 **🧭 처음 읽는다면** 박스에서 🟢 기초만 먼저 보고, 🔬 심화는 2회독 때 봅니다. 이해 안 되는 문장엔 ❓를 붙여 두었다가 수업 때 질문하세요.
 
@@ -31,7 +32,8 @@
 | 01 | [네트워크 보안 · 1장] 네트워크 보안 개요와 위협 모델 (CIA · 자산/위협/취약점/위험 · 공격 표면 · 보안 통제 + 비전공자 비유표 + 문제 8개) — 2026-11-02 | 완료 | [01-보안-1장-네트워크-보안-개요와-위협-모델.md](./01-보안-1장-네트워크-보안-개요와-위협-모델.md) |
 | 02 | [네트워크 보안 · 2장] 보안 실습을 위한 Ubuntu Linux 기초 (경로 · 파일/권한/소유권 · 리다이렉션/파이프 · sudo · apt · systemd/로그 + 실습 경험 연결 + 문제 10개) — 2026-11-02 | 완료 | [02-보안-2장-ubuntu-linux-기초.md](./02-보안-2장-ubuntu-linux-기초.md) |
 | 03 | [네트워크 보안 · 3장] 암호화와 PKI 및 TLS 기초 (Encoding/암호화/Hash · 대칭키/비대칭키 · HMAC · 전자서명 · 인증서/PKI/신뢰 체인 · TLS 1.3 Handshake · OpenSSL 자체 CA 실습 · TLS 오류 분석 + SSH 키 실습 연결 + 문제 13개) — 2026-11-04 | 완료 | [03-보안-3장-암호화와-pki-및-tls-기초.md](./03-보안-3장-암호화와-pki-및-tls-기초.md) |
-| 04~ | IPsec · Site-to-Site VPN(3장에서 예고) · Nmap · Wireshark · 취약점 진단 · ACL · NAT · DMZ (장 번호는 자료 받는 대로 확정) | 예정 | |
+| 04 | [네트워크 보안 · 4장] IPsec과 Site-to-Site VPN (IKE/ESP/SA · Tunnel Mode · IKEv2 · Traffic Selector · NAT-T · strongSwan 실습 · XFRM/tcpdump 검증 · 장애 분석 9단계 + 장애 실습 5종 · GRE/Cisco 선택 실습 + netplan 실습 연결 + 문제 15개) — 2026-11-04 | 완료 | [04-보안-4장-ipsec과-site-to-site-vpn.md](./04-보안-4장-ipsec과-site-to-site-vpn.md) |
+| 05~ | Remote Access VPN(4장에서 예고) · Nmap · Wireshark · 취약점 진단 · ACL · NAT · DMZ (장 번호는 자료 받는 대로 확정) | 예정 | |
 
 ## 주의
 
