@@ -23,6 +23,7 @@
 | 4 | [04-보안-4장-ipsec과-site-to-site-vpn.md](./04-보안-4장-ipsec과-site-to-site-vpn.md) | 3장 암호화를 실제 네트워크에 적용. 본사↔지사 VPN 구축과 "터널은 UP인데 안 됨" 장애 분석 |
 | 5 | [05-보안-5장-ssl-tls-기반-원격접속-vpn.md](./05-보안-5장-ssl-tls-기반-원격접속-vpn.md) | 사람(단말) ↔ 회사 VPN. 4장 IPsec과 비교하며 읽기, AWS Client VPN까지 |
 | 6 | [06-보안-6장-wireshark와-tcpdump-패킷-분석.md](./06-보안-6장-wireshark와-tcpdump-패킷-분석.md) | 패킷을 직접 보고 읽는 법. 3~5장에서 한 캡처의 원리이자 7장 Nmap의 기초. 맨 아래 용어 사전 있음 |
+| 7 | [07-보안-7장-네트워크-정찰과-nmap-스캐닝.md](./07-보안-7장-네트워크-정찰과-nmap-스캐닝.md) | 6장에서 본 Scan 패킷을 직접 보내는 쪽. 자산·노출 확인, 8장 취약점 진단의 입력 |
 
 각 노트 맨 위 **🧭 처음 읽는다면** 박스에서 🟢 기초만 먼저 보고, 🔬 심화는 2회독 때 봅니다. 이해 안 되는 문장엔 ❓를 붙여 두었다가 수업 때 질문하세요.
 
@@ -37,7 +38,8 @@
 | 04 | [네트워크 보안 · 4장] IPsec과 Site-to-Site VPN (IKE/ESP/SA · Tunnel Mode · IKEv2 · Traffic Selector · NAT-T · strongSwan 실습 · XFRM/tcpdump 검증 · 장애 분석 9단계 + 장애 실습 5종 · GRE/Cisco 선택 실습 + netplan 실습 연결 + 문제 15개) — 2026-11-04 | 완료 | [04-보안-4장-ipsec과-site-to-site-vpn.md](./04-보안-4장-ipsec과-site-to-site-vpn.md) |
 | 05 | [네트워크 보안 · 5장] SSL/TLS 기반 원격접속 VPN (Remote Access · OpenVPN TUN/Control·Data Channel/tls-crypt · Split/Full Tunnel · VPN Pool 반환 경로 · Easy-RSA PKI · GNS3 실습 · 인증서 폐기/CRL · IPsec 비교표 · AWS Client VPN + 문제 15개) — 2026-11-04 | 완료 | [05-보안-5장-ssl-tls-기반-원격접속-vpn.md](./05-보안-5장-ssl-tls-기반-원격접속-vpn.md) |
 | 06 | [네트워크 보안 · 6장] Wireshark와 tcpdump 패킷 분석 (캡처 위치·윤리 · Capture vs Display Filter · tcpdump/TShark/Wireshark · Ethernet·ARP·IPv4·ICMP · TCP Flag/상태/Handshake · 닫힌 Port·DROP·REJECT 비교 · UDP·DNS·HTTP·TLS · Scan · 장애 분석 7단계 + 용어 사전 40여 개 + 문제 15개) — 2026-11-04 | 완료 | [06-보안-6장-wireshark와-tcpdump-패킷-분석.md](./06-보안-6장-wireshark와-tcpdump-패킷-분석.md) |
-| 07~ | Nmap 네트워크 정찰(Host·Port·Service·OS 탐지, 6장에서 예고) · 취약점 진단 · ACL · NAT · DMZ (장 번호는 자료 받는 대로 확정) | 예정 | |
+| 07 | [네트워크 보안 · 7장] 네트워크 정찰과 Nmap 스캐닝 (Passive/Active · 승인·Scope · Bind 주소 · Port 상태 · Discovery/-Pn · Connect vs SYN · UDP · -sV/-O/NSE · Timing·저장·diff · UFW 전후 비교 · Metasploitable2/Juice Shop 미션 · Docker의 UFW 우회 + 용어 사전 + 문제 15개) — 2026-11-05 | 완료 | [07-보안-7장-네트워크-정찰과-nmap-스캐닝.md](./07-보안-7장-네트워크-정찰과-nmap-스캐닝.md) |
+| 08~ | 네트워크 취약점 진단(CVE·CVSS·설정 오류 검증·보고서, 7장에서 예고) · ACL · NAT · DMZ (장 번호는 자료 받는 대로 확정) | 예정 | |
 
 ## 주의
 
