@@ -575,6 +575,69 @@ ping -c 3 192.168.80.200                                          # 터미널 B
 
 양쪽이 **모두** 보낸 Option만 적용. SYN의 TCP 헤더는 보통 40B, 이후엔 Timestamp 때문에 32B.
 
+### 📝 MTU와 MSS — 수업 필기 정리 ⭐
+
+> 수업 시간에 판서로 정리한 내용 + 보충.
+
+**MTU (Maximum Transmission Unit)** = 한 번에 보낼 수 있는 **L3 패킷(IP 헤더 포함)의 최대 크기**. 링크 종류마다 다르다.
+
+| 링크 | MTU | 비고 |
+|---|---|---|
+| **Ethernet** | **1500 byte** | 가장 기본 |
+| **Wi-Fi (802.11)** | **약 2300 byte** (규격상 2304) | 🔬 다만 무선 AP가 유선 Ethernet과 연결되니까 실제 무선 NIC도 보통 **1500으로 맞춰서** 쓴다. 내 PC 값은 `ip link` 로 확인 |
+
+**TCP는 상위(애플리케이션)에서 받은 데이터를 잘게 자른다 = Segmentation**
+
+- 자르는 기준 = **MSS (Maximum Segment Size)** = TCP Segment 하나에 담을 수 있는 **최대 Payload(데이터) 크기**
+- MSS는 **MTU를 기준으로** 정해진다
+
+```text
+MSS = MTU − L3 헤더(IPv4 20byte) − L4 헤더(TCP 20byte)
+    = 1500 − 20 − 20
+    = 1460 byte
+```
+
+```text
+|←──────────────────── MTU 1500 ─────────────────────→|
+┌─────────────┬─────────────┬──────────────────────────┐
+│ IPv4 헤더 20 │ TCP 헤더 20 │      데이터 (MSS 1460)     │
+└─────────────┴─────────────┴──────────────────────────┘
++ Ethernet 헤더 14 를 앞에 붙이면 캡처에서 보이는 프레임 = 1514 byte
+```
+
+> 🍼 MTU = 택배 상자 최대 크기, MSS = 그 상자에 **실제 물건**을 넣을 수 있는 공간. 상자 안에 송장(IP 헤더)과 포장재(TCP 헤더)가 들어가니까 물건 공간은 그만큼 작다.
+
+**예시**: 웹서버가 4000 byte 응답을 보내면 → 1460 + 1460 + 1080 = **TCP Segment 3개**
+
+**🔬 보충 — 수업 내용과 이어지는 것들**
+
+- **MSS는 3-Way Handshake에서 서로 알려 준다**: SYN · SYN-ACK의 `options [mss 1460, ...]` (10-5절 캡처에서 확인). 양쪽 중 **작은 값** 기준으로 보낸다
+- 1460은 **TCP 옵션이 없을 때** 기준. Timestamp 옵션(12B)이 붙으면 실제로 한 Segment에 담기는 데이터는 1448B
+- **Segmentation(TCP, L4) ≠ Fragmentation(IP, L3)**
+
+| | Segmentation | Fragmentation |
+|---|---|---|
+| 누가 | **TCP** (L4) | **IP** (L3) |
+| 기준 | **MSS** | **MTU** |
+| 언제 | 보내기 전에 미리 알맞게 자름 | 경로 중 더 작은 MTU를 만나 IP 패킷을 쪼갬 |
+| 비고 | 정상 동작 | 성능 저하. **DF** 비트가 켜져 있으면 쪼개지 않고 버림 → ICMP **Type 3 Code 4** (Fragmentation Needed) |
+
+- 🔬 **VPN과 연결 (4장 · 5장)**: IPsec ESP · OpenVPN · GRE는 헤더를 더 붙이니까 **실제로 쓸 수 있는 MTU가 1500보다 작아진다** → MSS도 줄여야 함. 안 그러면 "작은 ping은 되는데 큰 파일 전송은 멈춤" 증상 (4장 14-4절). 해결: 게이트웨이에서 **MSS Clamping** (`iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu`), 그리고 ICMP 3/4를 막지 않기 (Path MTU Discovery)
+- UDP는 Segmentation을 안 한다 → 크면 IP Fragmentation으로 감
+
+**확인 명령**
+
+```bash
+ip link show "$IFACE" | grep -o 'mtu [0-9]*'     # 내 인터페이스 MTU → mtu 1500
+sudo tcpdump -nn -i "$IFACE" -c 2 'tcp[tcpflags] & tcp-syn != 0'   # SYN의 options [mss 1460] 확인
+
+# MTU 경계 테스트: 데이터 1472 + ICMP 헤더 8 + IP 헤더 20 = 1500
+ping -c 2 -M do -s 1472 192.168.80.200          # ✅ 성공
+ping -c 2 -M do -s 1473 192.168.80.200          # ❌ "message too long" (1501 > MTU)
+```
+
+Wireshark: `tcp.options.mss_val` (협상된 MSS), `frame.len > 1514` (Offloading · Jumbo Frame 의심)
+
 ### 10-4. TCP 연결 상태 ⭐
 
 | 상태 | 위치 | 의미 |
@@ -1165,6 +1228,12 @@ TCP는 **RST**, UDP는 **ICMP Port Unreachable**(Type 3, Code 3)이 돌아올 �
 <details><summary>정답</summary>
 
 Wireshark 화면 데이터가 X11 Forwarding으로 **SSH(22)를 타고** 오가고, 그게 다시 캡처돼 화면 갱신을 일으키는 **되먹임**. Capture Filter에 `not port 22` 를 넣거나 대상을 좁히고, 아니면 `tcpdump -w` 로 저장 후 파일을 연다.
+</details>
+
+**Q16.** Ethernet MTU가 1500일 때 MSS는 얼마이고 어떻게 계산하나? Segmentation과 Fragmentation은 무엇이 다른가?
+<details><summary>정답</summary>
+
+MSS = 1500 − IPv4 헤더 20 − TCP 헤더 20 = **1460 byte**. Segmentation은 **TCP(L4)** 가 **MSS** 기준으로 보내기 전에 데이터를 자르는 것이고, Fragmentation은 **IP(L3)** 가 경로의 **MTU**보다 큰 패킷을 쪼개는 것이다 (DF가 켜져 있으면 쪼개지 않고 버리고 ICMP 3/4를 보냄).
 </details>
 
 ## 18. Filter · 명령어 치트시트
