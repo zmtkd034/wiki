@@ -162,6 +162,93 @@ Scan 결과엔 내부 IP · Hostname · Version · 방화벽 정책이 들어 �
 
 - **Socket**: 프로토콜 + Local IP + Local Port + 상태. 서버에서 `sudo ss -lntup` (l=Listening, n=숫자, t=TCP, u=UDP, p=Process)
 
+### 📝 Port 번호 범위 — 수업 필기 정리 ⭐
+
+> 수업 시간 판서 + 하나씩 설명.
+
+```text
+0 ~ 65535      : TCP · UDP Port 번호 전체 범위
+1 ~ 65534      : (수업 필기) 실제로 쓰는 범위
+1 ~ 1023       : Well Known Port   — 대표 서비스용, root(관리자)만 열 수 있음
+1024 ~ 49151   : Registered Port   — 등록된 소프트웨어가 쓰는 포트
+49152 ~ 65534  : Dynamic / Ephemeral Port — 클라이언트가 접속할 때 임시로 쓰는 포트
+```
+
+> 🍼 Port = 아파트(IP 주소) 안의 **호수**. 1~1023호는 관리사무소 · 경비실 같은 **공용 시설**(정해진 용도, 관리자만 배정), 1024~49151호는 **입점 상가**(이름 등록된 가게), 49152호 이후는 **방문객용 임시 주차칸**(손님이 올 때마다 빈 칸 아무거나).
+
+**① 0 ~ 65535 — 전체 범위**
+
+- TCP · UDP 헤더의 Port 필드가 **16bit**라서 2¹⁶ = 65,536개 (0~65535)
+- TCP 22와 UDP 22는 **별개** (TCP · UDP가 각각 65,536개씩)
+
+**② 1 ~ 65534 — 실제 사용 범위 (필기)**
+
+- **Port 0은 예약**돼 있어서 서비스 포트로 안 쓴다. 프로그램이 "0번에 Bind"하면 OS가 **빈 포트를 자동으로 골라 주는** 의미로 쓰임
+- 🔬 보충: 65535도 규격상 쓸 수 있는 번호라 IANA 표준 범위는 **1~65535**로 표기하는 경우가 많다. 필기의 65534와 헷갈리면 "0은 안 씀, 끝까지 거의 다 씀"으로 기억
+
+**③ 1 ~ 1023 — Well Known Port (잘 알려진 포트)**
+
+IANA가 대표 서비스에 미리 배정한 번호. Linux에선 **1024 미만 포트를 열려면 root 권한**이 필요하다(특권 포트, Privileged Port) → 일반 사용자가 아무 프로그램으로 "가짜 SSH(22)"를 띄우지 못하게 하려는 보호 장치.
+
+| Port | Service | 설명 | 보안 메모 |
+|---|---|---|---|
+| **TCP 22** | **SSH** | 암호화된 원격 접속 · 파일 전송(scp/sftp) | 오늘 MobaXterm으로 접속한 그 포트. 키 인증 권장 |
+| **TCP 23** | **Telnet** | 옛날 원격 접속 | ⚠️ **평문** — ID · 비밀번호가 그대로 보임 (2장 실습). SSH로 대체 |
+| **TCP/UDP 53** | **DNS** | 도메인 → IP 변환. 일반 질의는 **UDP**, 큰 응답 · Zone Transfer는 **TCP** | 6장 13-2절 |
+| **TCP 80** | **HTTP** | 웹 (평문) | 6장에서 Follow TCP Stream으로 내용 다 보임 |
+| **TCP 110** | **POP3** | 메일 **받기** (서버에서 내려받고 보통 삭제) | 평문. 암호화 버전은 POP3S 995 |
+| **TCP 143** | **IMAP** | 메일 **받기** (서버에 두고 여러 기기에서 동기화) | 평문. 암호화 버전은 IMAPS 993 |
+| **TCP 443** | **HTTPS** | 웹 + TLS (3장) | 요즘 웹의 기본 |
+| (참고) TCP 21 / 25 | FTP / SMTP | 파일 전송 / 메일 **보내기** | 평문 (7장 미션의 Metasploitable2에 다 열려 있었음) |
+
+> ⚠️ "1024 미만 = root만" 은 Linux의 기본 동작이다. 요즘은 `CAP_NET_BIND_SERVICE` 권한이나 `net.ipv4.ip_unprivileged_port_start` 설정으로 일반 사용자에게 허용하기도 한다. 그래서 웹 개발 테스트 서버는 root 없이 쓰려고 **8080 · 8000 · 3000** 같은 1024 이상을 많이 쓴다 (7장 실습의 Python 8080, Juice Shop 3000).
+
+**④ 1024 ~ 49151 — Registered Port (등록된 포트)**
+
+특정 소프트웨어 회사 · 프로젝트가 IANA에 **"우리 이 번호 쓸게요"** 하고 등록한 번호. root가 아니어도 열 수 있다.
+
+| Port | Service | 설명 |
+|---|---|---|
+| **TCP 3306** | **MySQL / MariaDB** | 오픈소스 DB |
+| **TCP 1521** | **Oracle DB** (Listener) | 기업용 상용 DB |
+| (참고) TCP 5432 | PostgreSQL | 오픈소스 DB |
+| (참고) TCP 3389 | RDP | Windows 원격 데스크톱 |
+| (참고) TCP 8080 | HTTP 대체 | 테스트 · 프록시 · Tomcat |
+| (참고) UDP 1194 | OpenVPN | 5장 |
+
+> ⚠️ 7장 12절 미션처럼 **DB 포트(3306 · 1521 · 5432)가 외부에 열려 있으면** 그 자체로 위험 신호 → 접근 Source를 앱 서버로만 제한. 클라우드에선 보안 그룹으로 DB 포트를 인터넷에 절대 열지 않는다.
+
+> 💡 "등록"은 **권장 약속**일 뿐 강제가 아니다. 그래서 7장에서 본 것처럼 **Port 번호만으로 Service를 확정할 수 없다** (8080에 Python이, 1524에 bindshell이 있었던 것처럼).
+
+**⑤ 49152 ~ 65534 — Dynamic / Ephemeral Port (동적 · 임시 포트)**
+
+**클라이언트**가 서버에 접속할 때 OS가 **출발지 포트로 임시로 골라 쓰는** 번호. 연결이 끝나면 반납.
+
+```text
+내 PC 192.168.80.100:51432  ──(SYN)──▶  서버 192.168.80.200:8080
+         └ Ephemeral Port (OS가 자동 선택)        └ 서비스 Port (고정)
+```
+
+- curl을 할 때마다 출발지 포트가 바뀌는 이유 (6장 12-3절 **4-Tuple**)
+- 서버가 응답할 땐 목적지가 이 임시 포트가 된다 → 방화벽에서 **"응답 트래픽"** 을 허용하려면 이 범위를 생각해야 함 (Stateful 방화벽은 자동 처리, AWS **NACL**처럼 Stateless면 1024~65535 Outbound 허용 필요)
+- 🔬 실제 범위는 **OS마다 다르다**
+
+| OS | 기본 Ephemeral 범위 |
+|---|---|
+| IANA 권장 | 49152 ~ 65535 |
+| **Linux** | **32768 ~ 60999** (6장에서 `sysctl` 로 확인한 값) |
+| Windows (Vista 이후) | 49152 ~ 65535 |
+
+**확인 명령**
+
+```bash
+sysctl net.ipv4.ip_local_port_range           # Linux Ephemeral 범위 → 32768 60999
+sysctl net.ipv4.ip_unprivileged_port_start    # 이 번호 미만은 특권 포트 → 1024
+grep -wE '22|23|53|80|110|143|443|3306|1521' /etc/services   # 포트 번호 ↔ 서비스 이름 표 (Nmap SERVICE 열도 이런 표 기반)
+sudo ss -lntup                                # 지금 내 서버가 실제로 열고 있는 포트
+python3 -m http.server 80                     # 일반 사용자로 실행 → PermissionError (특권 포트 확인 실험)
+```
+
 ### Bind 주소 ⭐
 
 | Bind 주소 | 의미 |
@@ -959,6 +1046,12 @@ Docker가 `-p` 로 공개한 Port를 위해 **DOCKER iptables Chain을 UFW보다
 <details><summary>정답</summary>
 
 Source IP · Target · Port 범위 · Scan 방식 · -sV 설정 · Timing을 **같게** 하고 `-oN` 결과를 `diff -u` 로 비교(Port 줄 중심). 기록은 **사실(관찰됨)과 판단(~해야 함)을 분리**하고 Version은 "추정"으로.
+</details>
+
+**Q16.** Port 번호 범위 세 구간(Well Known · Registered · Dynamic)과 각각의 대표 예시를 말하라. Linux에서 일반 사용자가 TCP 80에 서버를 띄우면 어떻게 되나?
+<details><summary>정답</summary>
+
+**1~1023 Well Known**(22 SSH · 23 Telnet · 53 DNS · 80 HTTP · 110 POP3 · 143 IMAP · 443 HTTPS), **1024~49151 Registered**(3306 MySQL · 1521 Oracle), **49152~ Dynamic/Ephemeral**(클라이언트가 접속할 때 임시로 쓰는 출발지 포트, Linux 실제 기본값은 32768~60999). 1024 미만은 **특권 포트**라 일반 사용자는 기본적으로 Bind 못 하고 Permission denied가 난다.
 </details>
 
 ## 15. 명령어 치트시트
