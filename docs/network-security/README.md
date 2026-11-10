@@ -24,6 +24,7 @@
 | 5 | [05-보안-5장-ssl-tls-기반-원격접속-vpn.md](./05-보안-5장-ssl-tls-기반-원격접속-vpn.md) | 사람(단말) ↔ 회사 VPN. 4장 IPsec과 비교하며 읽기, AWS Client VPN까지 |
 | 6 | [06-보안-6장-wireshark와-tcpdump-패킷-분석.md](./06-보안-6장-wireshark와-tcpdump-패킷-분석.md) | 패킷을 직접 보고 읽는 법. 3~5장에서 한 캡처의 원리이자 7장 Nmap의 기초. 맨 아래 용어 사전 있음 |
 | 7 | [07-보안-7장-네트워크-정찰과-nmap-스캐닝.md](./07-보안-7장-네트워크-정찰과-nmap-스캐닝.md) | 6장에서 본 Scan 패킷을 직접 보내는 쪽. 자산·노출 확인, 8장 취약점 진단의 입력 |
+| 8 | [08-보안-8장-네트워크-취약점-진단.md](./08-보안-8장-네트워크-취약점-진단.md) | 7장에서 찾은 노출이 진짜 취약한지 증거로 판정. Backport 오탐과 KEV·EPSS 우선순위가 핵심 |
 
 각 노트 맨 위 **🧭 처음 읽는다면** 박스에서 🟢 기초만 먼저 보고, 🔬 심화는 2회독 때 봅니다. 이해 안 되는 문장엔 ❓를 붙여 두었다가 수업 때 질문하세요.
 
@@ -39,7 +40,8 @@
 | 05 | [네트워크 보안 · 5장] SSL/TLS 기반 원격접속 VPN (Remote Access · OpenVPN TUN/Control·Data Channel/tls-crypt · Split/Full Tunnel · VPN Pool 반환 경로 · Easy-RSA PKI · GNS3 실습 · 인증서 폐기/CRL · IPsec 비교표 · AWS Client VPN + 문제 15개) — 2026-11-04 | 완료 | [05-보안-5장-ssl-tls-기반-원격접속-vpn.md](./05-보안-5장-ssl-tls-기반-원격접속-vpn.md) |
 | 06 | [네트워크 보안 · 6장] Wireshark와 tcpdump 패킷 분석 (캡처 위치·윤리 · Capture vs Display Filter · tcpdump/TShark/Wireshark · Ethernet·ARP·IPv4·ICMP · TCP Flag/상태/Handshake · 닫힌 Port·DROP·REJECT 비교 · UDP·DNS·HTTP·TLS · Scan · 장애 분석 7단계 + 용어 사전 40여 개 + 문제 15개) — 2026-11-04 | 완료 | [06-보안-6장-wireshark와-tcpdump-패킷-분석.md](./06-보안-6장-wireshark와-tcpdump-패킷-분석.md) |
 | 07 | [네트워크 보안 · 7장] 네트워크 정찰과 Nmap 스캐닝 (Passive/Active · 승인·Scope · Bind 주소 · Port 상태 · Discovery/-Pn · Connect vs SYN · UDP · -sV/-O/NSE · Timing·저장·diff · UFW 전후 비교 · Metasploitable2/Juice Shop 미션 · Docker의 UFW 우회 + 용어 사전 + 문제 15개) — 2026-11-05 | 완료 | [07-보안-7장-네트워크-정찰과-nmap-스캐닝.md](./07-보안-7장-네트워크-정찰과-nmap-스캐닝.md) |
-| 08~ | 네트워크 취약점 진단(CVE·CVSS·설정 오류 검증·보고서, 7장에서 예고) · ACL · NAT · DMZ (장 번호는 자료 받는 대로 확정) | 예정 | |
+| 08 | [네트워크 보안 · 8장] 네트워크 취약점 진단 (진단 vs 침투 테스트 · 절차 7단계 · Baseline · NSE Category · HTTP/SHOP/SSH/TLS 점검 · vulners · Backport 오탐 판정 · CVE/CWE/CPE/CVSS v4.0/KEV/EPSS · 우선순위 · 조치·재진단 · Finding 상태 + 용어 사전 + 문제 15개) — 2026-11-06 | 완료 | [08-보안-8장-네트워크-취약점-진단.md](./08-보안-8장-네트워크-취약점-진단.md) |
+| 09~ | ACL(Standard·Extended·Wildcard Mask·Rule 평가 순서, 8장에서 예고) · NAT · DMZ (장 번호는 자료 받는 대로 확정) | 예정 | |
 
 ## 주의
 
