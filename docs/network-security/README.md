@@ -27,6 +27,7 @@
 | 8 | [08-보안-8장-네트워크-취약점-진단.md](./08-보안-8장-네트워크-취약점-진단.md) | 7장에서 찾은 노출이 진짜 취약한지 증거로 판정. Backport 오탐과 KEV·EPSS 우선순위가 핵심 |
 | 9 | [09-보안-9장-acl-기반-네트워크-접근제어.md](./09-보안-9장-acl-기반-네트워크-접근제어.md) | 8장에서 찾은 과다 노출(NET-003)을 라우터 ACL로 좁히는 법. 첫 일치·암묵적 차단·in/out이 핵심 |
 | 10 | [10-보안-10장-nat-pat와-경계-네트워크.md](./10-보안-10장-nat-pat와-경계-네트워크.md) | 경계 라우터의 주소 변환. 4·5·7·9장에 흩어져 있던 NAT가 한곳에. NAT ≠ 방화벽이 핵심 |
+| 11 | [11-보안-11장-dmz-및-경계-방어-통합-구성.md](./11-보안-11장-dmz-및-경계-방어-통합-구성.md) | 1~10장을 하나의 경계 구조로 통합. Traffic Matrix → 규칙 → 긍정·부정 테스트 → 카운터 |
 
 각 노트 맨 위 **🧭 처음 읽는다면** 박스에서 🟢 기초만 먼저 보고, 🔬 심화는 2회독 때 봅니다. 이해 안 되는 문장엔 ❓를 붙여 두었다가 수업 때 질문하세요.
 
@@ -45,7 +46,8 @@
 | 08 | [네트워크 보안 · 8장] 네트워크 취약점 진단 (진단 vs 침투 테스트 · 절차 7단계 · Baseline · NSE Category · HTTP/SHOP/SSH/TLS 점검 · vulners · Backport 오탐 판정 · CVE/CWE/CPE/CVSS v4.0/KEV/EPSS · 우선순위 · 조치·재진단 · Finding 상태 + 용어 사전 + 문제 15개) — 2026-11-06 | 완료 | [08-보안-8장-네트워크-취약점-진단.md](./08-보안-8장-네트워크-취약점-진단.md) |
 | 09 | [네트워크 보안 · 9장] ACL 기반 네트워크 접근제어 (최소 권한·정책 4요소 · 표준 vs 확장 ACL · Wildcard Mask · 첫 일치·암묵적 차단 · in/out · USER_IN/MGMT_IN 실습 · matches 검증 · Stateless vs Stateful · AWS NACL/SG 비교 + 용어 사전 + 문제 15개) — 2026-11-11 | 완료 | [09-보안-9장-acl-기반-네트워크-접근제어.md](./09-보안-9장-acl-기반-네트워크-접근제어.md) |
 | 10 | [네트워크 보안 · 10장] NAT/PAT와 경계 네트워크 (사설 주소 · Inside/Outside · PAT 4단계 · Inside/Outside Local/Global · Static/Dynamic/PAT/Static PAT · SNAT/DNAT · NAT≠방화벽 · NAT ACL vs 보안 ACL · VPN NAT Exemption · Outside ACL established · 장애 분석 5단계 + 장애 재현 6종 · 이중 NAT·Hairpin·IPv6 + 용어 사전 + 문제 15개) — 2026-11-12 | 완료 | [10-보안-10장-nat-pat와-경계-네트워크.md](./10-보안-10장-nat-pat와-경계-네트워크.md) |
-| 11~ | DMZ 등 (장 번호는 자료 받는 대로 확정) | 예정 | |
+| 11 | [네트워크 보안 · 11장] DMZ 및 경계 방어 통합 구성 (DMZ 목적·한계 · Zone/Trust Boundary/Default Deny · 2-Leg/3-Leg/Screened Subnet/One-Arm/Cloud DMZ · North-South vs East-West·Lateral Movement · Traffic Matrix · 3-Leg 실습(Static PAT + Outside/DMZ ACL) · 긍정·부정 테스트 · 강화 계층·자주 하는 실수 + 용어 사전 + 문제 15개) — 2026-11-12 | 완료 | [11-보안-11장-dmz-및-경계-방어-통합-구성.md](./11-보안-11장-dmz-및-경계-방어-통합-구성.md) |
+| 12~ | (다음 자료 받는 대로 확정) | 예정 | |
 
 ## 주의
 
