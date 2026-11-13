@@ -16,7 +16,13 @@
 | 5 | [05-방화벽-5장-nat-policy와-traffic-log-기반-검증.md](./05-방화벽-5장-nat-policy와-traffic-log-기반-검증.md) | NAT Policy + Security Policy, ⭐ DNAT = Pre-NAT IP · Post-NAT Zone | 완료 |
 | 6 | [06-방화벽-6장-app-id와-application-기반-제어.md](./06-방화벽-6장-app-id와-application-기반-제어.md) | App-ID 식별 · Application Shift · application-default · incomplete/unknown | 완료 |
 | 7 | [07-방화벽-7장-user-id와-사용자-기반-접근통제.md](./07-방화벽-7장-user-id와-사용자-기반-접근통제.md) | IP-to-User · Group Mapping, User-ID ≠ 인증, known-user/unknown, NAT · DHCP 주의 | 완료 |
-| 2부 | AWS 서비스 활용 | (자료 받으면 추가) | 예정 |
+| **2부** | **AWS VM-Series (PAN-OS 11.2, PAYG + Advanced Security)** | ⚠️ 인터페이스: e1/1 Trust · e1/2 DMZ · e1/3 Untrust | |
+| 8 | [08-방화벽-8장-aws-실습-환경-배포와-경로-검증.md](./08-방화벽-8장-aws-실습-환경-배포와-경로-검증.md) | Route Table + VR 두 계층, 통신 성공 ≠ 방화벽 경유 (Traffic Log로 증명) | 완료 |
+| 9 | [09-방화벽-9장-security-profile-통합-실습.md](./09-방화벽-9장-security-profile-통합-실습.md) | URL · AV(EICAR) · DNS Sinkhole · WildFire · VP, alert → reset-both → Rollback | 완료 |
+| 10 | [10-방화벽-10장-ai-ml-기반-위협-탐지-기초.md](./10-방화벽-10장-ai-ml-기반-위협-탐지-기초.md) | Score · Threshold · Precision/Recall, Accuracy 함정, Deny ≠ 악성 Label | 완료 |
+| 11 | [11-방화벽-11장-지능형-위협-차단.md](./11-방화벽-11장-지능형-위협-차단.md) | ATP · Advanced URL · Advanced WildFire, License + Content + Cloud(MGT) | 완료 |
+| 12 | [12-방화벽-12장-이상-트래픽-분석과-ai-기반-대응.md](./12-방화벽-12장-이상-트래픽-분석과-ai-기반-대응.md) | 로그 상관분석, Bedrock 보고서 검수, Zone Protection | 완료 |
+| 13 | [13-방화벽-13장-ngfw-통합-구성-실습과-리소스-정리.md](./13-방화벽-13장-ngfw-통합-구성-실습과-리소스-정리.md) | 변경 제안서, AWS/PAN-OS 계층 진단, 스택 삭제 · 구독 취소 | 완료 |
 
 ## 🧪 실습 표준 환경
 
