@@ -6,10 +6,44 @@ DevOps 학습 런북 / 부트캠프 실습 기록 (비공개)
 
 ## 바로가기
 
+### 📌 지금 볼 것
+
+| 항목 | 설명 |
+|---|---|
+| [🎓 중간평가 핵심 정리](docs/exam/01-중간평가-핵심-정리.md) | 2026-11-20 중간평가 대비 · 6과목 출제 비중 · 단답형 범위 · 단답형 단어장 |
+
+### 📚 부트캠프 과목 노트
+
+| 과목 | 폴더 | 내용 |
+|---|---|---|
+| 네트워크 (Enterprise Network 설계) | [docs/network](docs/network/README.md) | 강의 1~6장 · GNS3 실습 · 용어집 |
+| 네트워크 보안 및 경계 방어 | [docs/network-security](docs/network-security/README.md) | 1~11장 (Linux · PKI/TLS · VPN · 패킷 분석 · Nmap · 취약점 진단 · ACL · NAT · DMZ) · 용어집 |
+| AI 이용한 강력 방화벽 (Palo Alto) | [docs/firewall](docs/firewall/README.md) | 1부 1~7장(GNS3) · 2부 8~13장(AWS) |
+| AI 캠퍼스 공통과정 | [docs/ai](docs/ai/) | M1 AI Foundation · M2 Prompt Engineering · M3 Vibe Coding |
+
+### 🛠️ 실습 · 도구 런북
+
+| 항목 | 설명 |
+|---|---|
+| [docs/aws](docs/aws/README.md) | AWS 런북 |
+| [docs/devsecops](docs/devsecops/) | 점검 서버 구축 · WSL2 Docker 실행 가이드 |
+| [docs/git](docs/git/) | .gitignore · 비밀정보 관리 |
+| [docs/github](docs/github/) | 비공개 저장소 학습 위키 구성 |
+| [docs/security](docs/security/) | 보안 오픈소스 조사 |
+
+### 🚀 프로젝트 · 기록
+
+| 항목 | 설명 |
+|---|---|
+| [docs/오픈소스-프로젝트.md](docs/오픈소스-프로젝트.md) | 오픈소스 프로젝트: 니모(Nemo) |
+| [projects](projects/) | 프로젝트별 역할 · 기술 · 결과 |
+| [conversation-log](conversation-log/) | 날짜별 대화 기록 |
+
+### 🧰 공통
+
 | 항목 | 설명 |
 |---|---|
 | [SKILLS.md](SKILLS.md) | 스킬 한눈에 보기 |
-| [docs/aws](docs/aws/README.md) | AWS 런북 |
 | [templates/runbook.md](templates/runbook.md) | 런북 템플릿 |
 
 ## 사용 방법
