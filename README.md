@@ -6,21 +6,29 @@ DevOps 학습 런북 / 부트캠프 실습 기록 (비공개)
 
 ## 바로가기
 
-### 📌 지금 볼 것
+### 📘 중간평가 (2026-11-20 · 재시험 11-26)
 
 | 항목 | 설명 |
 |---|---|
-| [🔁 재시험 집중 정리](docs/exam/02-재시험-집중-정리.md) | 11/26 재시험 — 방화벽 · 프롬프트 · 네트워크 2과목 |
-| [🎓 중간평가 핵심 정리](docs/exam/01-중간평가-핵심-정리.md) | 2026-11-20 중간평가 대비 · 6과목 출제 비중 · 단답형 범위 · 단답형 단어장 |
+| [🔁 재시험 집중 정리](docs/exam/midterm/02-재시험-집중-정리.md) | **11/26 재시험** — 방화벽 · 프롬프트 · 네트워크 2과목 |
+| [📘 중간평가 핵심 정리](docs/exam/midterm/01-중간평가-핵심-정리.md) | 6과목 출제 비중 · 단답형 범위 · 단답형 단어장 |
+| [📁 중간평가 자료 모음](docs/exam/midterm/README.md) | 중간 범위 과목 목록 |
 
-### 📚 부트캠프 과목 노트
-
-| 과목 | 폴더 | 내용 |
+| 중간 범위 과목 | 폴더 | 내용 |
 |---|---|---|
 | 네트워크 (Enterprise Network 설계) | [docs/network](docs/network/README.md) | 강의 1~6장 · GNS3 실습 · 용어집 |
 | 네트워크 보안 및 경계 방어 | [docs/network-security](docs/network-security/README.md) | 1~11장 (Linux · PKI/TLS · VPN · 패킷 분석 · Nmap · 취약점 진단 · ACL · NAT · DMZ) · 용어집 |
 | AI 이용한 강력 방화벽 (Palo Alto) | [docs/firewall](docs/firewall/README.md) | 1부 1~7장(GNS3) · 2부 8~13장(AWS) |
 | AI 캠퍼스 공통과정 | [docs/ai](docs/ai/) | M1 AI Foundation · M2 Prompt Engineering · M3 Vibe Coding |
+
+### 📗 기말평가 (2026-11-24 이후 정리분)
+
+| 항목 | 설명 |
+|---|---|
+| [📁 기말평가 자료 모음](docs/exam/final/README.md) | 기말 범위 과목 목록 · 시험 정보(공지 후 추가) |
+
+| 기말 범위 과목 | 폴더 | 내용 |
+|---|---|---|
 | ELK를 활용한 AI 보안 운영 | [docs/elk](docs/elk/01-ELK-AI-보안운영-이론-정리.md) | 1~5장 이론 (SIEM · ELK 구조 · ECS 정규화 · KQL · 탐지 튜닝 · ML 이상 탐지) |
 
 ### 🛠️ 실습 · 도구 런북
