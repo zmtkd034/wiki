@@ -10,6 +10,7 @@ DevOps 학습 런북 / 부트캠프 실습 기록 (비공개)
 
 | 항목 | 설명 |
 |---|---|
+| [🔁 재시험 집중 정리](docs/exam/02-재시험-집중-정리.md) | 11/26 재시험 — 방화벽 · 프롬프트 · 네트워크 2과목 |
 | [🎓 중간평가 핵심 정리](docs/exam/01-중간평가-핵심-정리.md) | 2026-11-20 중간평가 대비 · 6과목 출제 비중 · 단답형 범위 · 단답형 단어장 |
 
 ### 📚 부트캠프 과목 노트
@@ -20,6 +21,7 @@ DevOps 학습 런북 / 부트캠프 실습 기록 (비공개)
 | 네트워크 보안 및 경계 방어 | [docs/network-security](docs/network-security/README.md) | 1~11장 (Linux · PKI/TLS · VPN · 패킷 분석 · Nmap · 취약점 진단 · ACL · NAT · DMZ) · 용어집 |
 | AI 이용한 강력 방화벽 (Palo Alto) | [docs/firewall](docs/firewall/README.md) | 1부 1~7장(GNS3) · 2부 8~13장(AWS) |
 | AI 캠퍼스 공통과정 | [docs/ai](docs/ai/) | M1 AI Foundation · M2 Prompt Engineering · M3 Vibe Coding |
+| ELK를 활용한 AI 보안 운영 | [docs/elk](docs/elk/01-ELK-AI-보안운영-이론-정리.md) | 1~5장 이론 (SIEM · ELK 구조 · ECS 정규화 · KQL · 탐지 튜닝 · ML 이상 탐지) |
 
 ### 🛠️ 실습 · 도구 런북
 
