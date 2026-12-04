@@ -25,7 +25,7 @@ DevOps 학습 런북 / 부트캠프 실습 기록 (비공개)
 | 기말 범위 과목 | 폴더 | 내용 |
 |---|---|---|
 | ELK를 활용한 AI 보안 운영 | [docs/elk](docs/elk/01-ELK-AI-보안운영-이론-정리.md) | 1~5장 이론 (SIEM · ELK 구조 · ECS 정규화 · KQL · 탐지 튜닝 · ML 이상 탐지) |
-| 클라우드 인프라 아키텍처 | [docs/cloud-infra](docs/cloud-infra/01-클라우드-인프라-아키텍처-이론-정리.md) | 0~9장 이론 (IAM · VPC · SG/NACL · EC2/S3 · 가용성 · ALB · RDS Multi-AZ · Auto Scaling) |
+| 클라우드 인프라 아키텍처 | [docs/cloud-infra](docs/cloud-infra/) | [0~9장](docs/cloud-infra/01-클라우드-인프라-아키텍처-이론-정리.md) IAM · VPC · SG/NACL · EC2/S3 · 가용성 · ALB · RDS · ASG / [10~12장](docs/cloud-infra/02-클라우드-인프라-10-12장-Docker-ECR-ECS.md) Docker · ECR · ECS Fargate |
 
 ### 🛠️ 실습 · 도구 런북
 
