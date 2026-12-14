@@ -26,7 +26,7 @@ DevOps 학습 런북 / 부트캠프 실습 기록 (비공개)
 |---|---|---|
 | ELK를 활용한 AI 보안 운영 | [docs/elk](docs/elk/01-ELK-AI-보안운영-이론-정리.md) | 1~5장 이론 (SIEM · ELK 구조 · ECS 정규화 · KQL · 탐지 튜닝 · ML 이상 탐지) |
 | 클라우드 인프라 아키텍처 | [docs/cloud-infra](docs/cloud-infra/) | [0~9장](docs/cloud-infra/01-클라우드-인프라-아키텍처-이론-정리.md) IAM · VPC · SG/NACL · EC2/S3 · 가용성 · ALB · RDS · ASG / [10~12장](docs/cloud-infra/02-클라우드-인프라-10-12장-Docker-ECR-ECS.md) Docker · ECR · ECS Fargate |
-| 하이브리드 및 경계 보안 통합 | [docs/hybrid-security](docs/hybrid-security/01-하이브리드-경계보안-통합-이론-정리.md) | 1~10장 이론 (TGW · Hybrid DNS · 라우팅 장애 분석 · Security VPC · WAF/Shield · Network Firewall · Zero Trust · Terraform) |
+| 하이브리드 및 경계 보안 통합 | [docs/hybrid-security](docs/hybrid-security/) | [1~10장](docs/hybrid-security/01-하이브리드-경계보안-통합-이론-정리.md) TGW · Hybrid DNS · 라우팅 장애 분석 · Security VPC · WAF/Shield · Network Firewall · Zero Trust · Terraform / [11장](docs/hybrid-security/02-11장-PrivateLink-Interface-Endpoint.md) PrivateLink |
 | 배포 자동화를 위한 Terraform | [docs/terraform](docs/terraform/01-배포자동화-Terraform-Ansible-정리.md) | 1~11장 (IaC · Provider · Resource/Data · 변수 · AWS 인프라 · 반복 · 모듈 · State · Ansible · 연계) |
 
 ### 🛠️ 실습 · 도구 런북
