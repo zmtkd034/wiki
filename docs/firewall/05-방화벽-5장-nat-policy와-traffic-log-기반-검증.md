@@ -33,19 +33,16 @@
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
-flowchart LR
-    subgraph IN["🏢 회사 안"]
-        direction TB
-        PC("💻 내부 PC<br/>192.168.10.10"):::pc
-        WEB("🖥️ DMZ 웹서버<br/>192.168.20.10"):::srv
+flowchart TB
+    subgraph S1["📤 나갈 때 · SNAT"]
+        direction LR
+        P1("💻 내부 PC<br/>192.168.10.10"):::pc --> F1("🛡️ 방화벽<br/>출발지를 10.0.0.2로 바꿈"):::fw --> N1(("🌐 인터넷")):::net
     end
-    FW("🛡️ 방화벽<br/>10.0.0.2"):::fw
-    NET(("🌐 인터넷")):::net
-    USER("🙋 외부 사용자"):::pc
-    PC -->|"① 나갈 때 SNAT<br/>출발지 → 10.0.0.2"| FW
-    FW -->|"②"| NET
-    USER -->|"③ 10.0.0.100 으로 접속"| FW
-    FW -->|"④ 들어올 때 DNAT<br/>목적지 → 192.168.20.10"| WEB
+    subgraph S2["📥 들어올 때 · DNAT"]
+        direction LR
+        U2("🙋 외부 사용자<br/>10.0.0.100으로 접속"):::pc --> F2("🛡️ 방화벽<br/>목적지를 192.168.20.10으로 바꿈"):::fw --> W2("🖥️ DMZ 웹서버<br/>192.168.20.10"):::srv
+    end
+    S1 ~~~ S2
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
