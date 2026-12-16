@@ -24,9 +24,9 @@
 
 ## 1. 정책과 프로파일은 하는 일이 다르다
 
-보안 정책은 "통과시킬지"를 정하고, Security Profile은 "통과한 것 안에 나쁜 게 있는지"를 본다. 그래서 <mark>프로파일은 허용(Allow) 규칙에만 붙일 수 있다.</mark> 이미 막힌 통신은 볼 필요가 없으니까.
+보안 정책은 "통과시킬지"를 정하고, Security Profile은 "통과한 것 안에 나쁜 게 있는지"를 본다. 그래서 <mark>**프로파일은 허용(Allow) 규칙에만 붙일 수 있다.**</mark> 이미 막힌 통신은 볼 필요가 없으니까.
 
-로그도 따로다. 정책에서 막힌 건 Traffic Log에, 프로파일에서 탐지한 건 Threat Log에 남는다.
+로그도 따로다. <mark>**정책에서 막힌 건 Traffic Log에, 프로파일에서 탐지한 건 Threat Log에 남는다**</mark>.
 
 <details>
 <summary>📝 보충 설명 — C2 서버란</summary>
@@ -41,9 +41,9 @@
 
 - **URL Filtering**: block이나 alert로 설정한 것만 로그가 남는다. HTTPS는 복호화 안 하면 SNI로 도메인까지만 본다
 - **Antivirus**: 진짜 악성코드 대신 EICAR 문자열로 테스트한다
-- **DNS 테스트 함정**: <mark>AWS 기본 DNS 서버로 물어보면 그 질의는 방화벽을 안 거친다.</mark> 그래서 테스트할 땐 외부 DNS(8.8.8.8)를 직접 지정했다
-- **Vulnerability Protection**: 처음부터 차단하지 말고 alert로 먼저 걸어서 정상 서비스가 걸리는지 본 다음 차단(reset-both)으로 바꾼다
-- 기본 프로파일은 건드리지 말고 복사해서 고친다
+- **DNS 테스트 함정**: <mark>**AWS 기본 DNS 서버로 물어보면 그 질의는 방화벽을 안 거친다.**</mark> 그래서 테스트할 땐 외부 DNS(8.8.8.8)를 직접 지정했다
+- **Vulnerability Protection**: <mark>**처음부터 차단하지 말고 alert로 먼저 걸어서 정상 서비스가 걸리는지 본 다음**</mark> 차단(reset-both)으로 바꾼다
+- <mark>**기본 프로파일은 건드리지 말고 복사해서 고친다**</mark>
 
 ## 3. 탐지가 없다고 고장은 아니다
 
