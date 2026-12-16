@@ -19,7 +19,7 @@
 3. `wsl -l -v`로 VERSION이 2인지 확인
 4. Docker Desktop 설치 → WSL2 엔진 사용, Ubuntu 연동 켜기
 5. Ubuntu에서 `docker run hello-world`로 확인
-6. 작업은 WSL 홈 폴더(`~/scan`)에서
+6. <mark>**작업은 WSL 홈 폴더(`~/scan`)에서**</mark>
 
 ## 2. 막혔던 것
 
