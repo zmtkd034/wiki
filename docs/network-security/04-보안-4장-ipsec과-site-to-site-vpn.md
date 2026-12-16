@@ -46,8 +46,8 @@ Site-to-Site는 원래 패킷을 통째로 감싸는 Tunnel 모드를 쓴다. �
 ## 3. 터널이 올라와도 통신이 안 되는 이유
 
 실습에서 제일 많이 막힌 부분이다.
-- 게이트웨이에서 <mark>IP Forwarding을 안 켜면 터널이 정상이어도 PC끼리 통신이 안 된다</mark>
-- 인터넷용 NAT(MASQUERADE) 규칙이 VPN 트래픽까지 바꿔버리면 안 된다 → VPN용 NAT 예외 규칙을 먼저 넣는다
+- 게이트웨이에서 <mark>**IP Forwarding을 안 켜면 터널이 정상이어도 PC끼리 통신이 안 된다**</mark>
+- 인터넷용 NAT(MASQUERADE) 규칙이 VPN 트래픽까지 바꿔버리면 안 된다 → <mark>**VPN용 NAT 예외 규칙을 먼저 넣는다**</mark>
 
 <details>
 <summary>📝 보충 설명 — IP Forwarding이란</summary>
@@ -58,11 +58,11 @@ Site-to-Site는 원래 패킷을 통째로 감싸는 Tunnel 모드를 쓴다. �
 
 ## 4. 잘 됐는지 확인하는 법
 
-"연결됨(ESTABLISHED)"만 보고 끝내면 안 된다. SA 카운터가 실제로 올라가는지, 인터넷 구간에서 캡처하면 ESP(암호화)로 보이고 내부 구간에서는 평문으로 보이는지까지 확인한다.
+"연결됨(ESTABLISHED)"만 보고 끝내면 안 된다. <mark>**SA 카운터가 실제로 올라가는지**</mark>, 인터넷 구간에서 캡처하면 ESP(암호화)로 보이고 내부 구간에서는 평문으로 보이는지까지 확인한다.
 
 안 될 때 순서: 인터페이스·주소 → 인터넷 연결 → IKE 포트 → IKE SA → Child SA → 라우팅·Forwarding → 방화벽·NAT → 카운터·캡처
 
-약한 암호화를 켜거나 방화벽을 꺼서 해결하면 안 된다.
+<mark>**약한 암호화를 켜거나 방화벽을 꺼서 해결하면 안 된다**</mark>.
 
 ## 정리
 
