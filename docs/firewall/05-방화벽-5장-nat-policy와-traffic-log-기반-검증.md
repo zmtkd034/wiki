@@ -32,16 +32,25 @@
 회사 안의 PC들은 192.168.x.x 같은 사설 주소를 쓴다. 이 주소로는 인터넷에 나갈 수 없어서, 방화벽이 나가는 길목에서 주소를 바꿔준다. 반대로 바깥 사람이 회사 웹서버에 들어올 때도 공개된 주소를 내부 서버 주소로 바꿔줘야 한다.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18}}}%%
 flowchart LR
-    subgraph 회사 안
-        PC["내부 PC<br/>192.168.10.10"]
-        WEB["DMZ 웹서버<br/>192.168.20.10"]
+    subgraph IN["🏢 회사 안"]
+        direction TB
+        PC("💻 내부 PC<br/>192.168.10.10"):::pc
+        WEB("🖥️ DMZ 웹서버<br/>192.168.20.10"):::srv
     end
-    FW{{"방화벽<br/>10.0.0.2"}}
-    NET(("인터넷"))
-    PC -- "나갈 때: 출발지를 10.0.0.2로<br/>(SNAT)" --> FW --> NET
-    NET -- "10.0.0.100으로 접속" --> FW
-    FW -- "들어올 때: 목적지를 192.168.20.10으로<br/>(DNAT)" --> WEB
+    FW("🛡️ 방화벽<br/>10.0.0.2"):::fw
+    NET(("🌐 인터넷")):::net
+    PC -->|"나갈 때 SNAT<br/>출발지 → 10.0.0.2"| FW
+    FW --> NET
+    NET -->|"10.0.0.100 으로 접속"| FW
+    FW -->|"들어올 때 DNAT<br/>목적지 → 192.168.20.10"| WEB
+
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
 ```
 
 <details>
@@ -58,12 +67,19 @@ flowchart LR
 Palo Alto는 패킷 하나가 지나갈 때 두 가지를 따로 따진다.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18}}}%%
 flowchart LR
-    A["패킷 도착"] --> B["경로 찾기<br/>(어느 Zone으로?)"]
-    B --> C["NAT 정책<br/>주소를 어떻게 바꿀까"]
-    C --> D{"보안 정책<br/>허용할까?"}
-    D -- "허용" --> E["주소 바꿔서 전달"]
-    D -- "없음/차단" --> F["버림"]
+    A(["📦 패킷 도착"]):::pc --> B("🧭 경로 찾기<br/>어느 Zone?"):::srv
+    B --> C("🔄 NAT 정책<br/>어떻게 바꿀까"):::srv
+    C --> D{"🛡️ 보안 정책<br/>허용?"}:::fw
+    D -->|"허용 ✅"| E(["🚀 바꿔서 전달"]):::net
+    D -->|"없음·차단 ❌"| F(["🗑️ 버림"]):::bad
+
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
 ```
 
 > [!IMPORTANT]
@@ -89,11 +105,18 @@ flowchart LR
 실무에서 내부 사용자들이 인터넷 나갈 때는 거의 **DIPP**를 쓴다. 여러 PC가 공인 주소 하나를 같이 쓰고, 누가 누군지는 포트 번호로 구분한다.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18}}}%%
 flowchart LR
-    A["PC-A 192.168.10.10:51000"] --> FW{{"방화벽 (DIPP)"}}
-    B["PC-B 192.168.10.11:51000"] --> FW
-    FW -- "10.0.0.2:32001" --> NET(("인터넷"))
-    FW -- "10.0.0.2:32002" --> NET
+    A("💻 PC-A<br/>192.168.10.10:51000"):::pc --> FW("🛡️ 방화벽<br/>DIPP"):::fw
+    B("💻 PC-B<br/>192.168.10.11:51000"):::pc --> FW
+    FW -->|"10.0.0.2:32001"| NET(("🌐 인터넷")):::net
+    FW -->|"10.0.0.2:32002"| NET
+
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
 ```
 
 응답이 오면 방화벽이 포트 번호(32001, 32002)를 보고 원래 PC에 돌려준다.
@@ -112,12 +135,14 @@ flowchart LR
 바깥 사람이 공개 주소 10.0.0.100으로 접속하면, 방화벽이 DMZ의 실제 웹서버 192.168.20.10으로 바꿔주는 상황이다.
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#D9CCF2','signalColor':'#9A8FB0','signalTextColor':'#5B4636','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
 sequenceDiagram
-    participant U as 외부 사용자
-    participant F as 방화벽
-    participant W as DMZ 웹서버
+    autonumber
+    participant U as 🙋 외부 사용자
+    participant F as 🛡️ 방화벽
+    participant W as 🖥️ DMZ 웹서버
     U->>F: 목적지 10.0.0.100 (공개 주소)
-    Note over F: ① 원래 목적지로 경로 찾기 → Untrust<br/>② NAT 규칙: 10.0.0.100 → 192.168.20.10<br/>③ 보안 규칙: 주소는 10.0.0.100, 구역은 DMZ로 검사
+    Note over F: 원래 목적지로 경로 찾기 → Untrust<br/>NAT 규칙: 10.0.0.100 → 192.168.20.10<br/>보안 규칙: 주소 10.0.0.100 · 구역 DMZ로 검사
     F->>W: 목적지 192.168.20.10 (실제 주소)
     W-->>F: 응답 (게이트웨이 = 방화벽)
     F-->>U: 출발지를 다시 10.0.0.100으로
