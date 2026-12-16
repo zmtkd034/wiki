@@ -32,7 +32,7 @@
 회사 안의 PC들은 192.168.x.x 같은 사설 주소를 쓴다. 이 주소로는 인터넷에 나갈 수 없어서, 방화벽이 나가는 길목에서 주소를 바꿔준다. 반대로 바깥 사람이 회사 웹서버에 들어올 때도 공개된 주소를 내부 서버 주소로 바꿔줘야 한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
 flowchart LR
     subgraph IN["🏢 회사 안"]
         direction TB
@@ -41,11 +41,11 @@ flowchart LR
     end
     FW("🛡️ 방화벽<br/>10.0.0.2"):::fw
     NET(("🌐 인터넷")):::net
-    PC -->|"나갈 때 SNAT<br/>출발지 → 10.0.0.2"| FW
-    FW --> NET
-    NET -->|"10.0.0.100 으로 접속"| FW
-    FW -->|"들어올 때 DNAT<br/>목적지 → 192.168.20.10"| WEB
-
+    USER("🙋 외부 사용자"):::pc
+    PC -->|"① 나갈 때 SNAT<br/>출발지 → 10.0.0.2"| FW
+    FW -->|"②"| NET
+    USER -->|"③ 10.0.0.100 으로 접속"| FW
+    FW -->|"④ 들어올 때 DNAT<br/>목적지 → 192.168.20.10"| WEB
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -67,7 +67,7 @@ flowchart LR
 Palo Alto는 패킷 하나가 지나갈 때 두 가지를 따로 따진다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
 flowchart LR
     A(["📦 패킷 도착"]):::pc --> B("🧭 경로 찾기<br/>어느 Zone?"):::srv
     B --> C("🔄 NAT 정책<br/>어떻게 바꿀까"):::srv
@@ -105,13 +105,14 @@ flowchart LR
 실무에서 내부 사용자들이 인터넷 나갈 때는 거의 **DIPP**를 쓴다. 여러 PC가 공인 주소 하나를 같이 쓰고, 누가 누군지는 포트 번호로 구분한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
 flowchart LR
     A("💻 PC-A<br/>192.168.10.10:51000"):::pc --> FW("🛡️ 방화벽<br/>DIPP"):::fw
     B("💻 PC-B<br/>192.168.10.11:51000"):::pc --> FW
-    FW -->|"10.0.0.2:32001"| NET(("🌐 인터넷")):::net
-    FW -->|"10.0.0.2:32002"| NET
-
+    FW --> X1("📤 10.0.0.2:32001<br/>PC-A 몫"):::srv
+    FW --> X2("📤 10.0.0.2:32002<br/>PC-B 몫"):::srv
+    X1 --> NET(("🌐 인터넷")):::net
+    X2 --> NET
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
