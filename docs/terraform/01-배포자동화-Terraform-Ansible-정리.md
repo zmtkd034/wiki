@@ -1,131 +1,272 @@
-# Terraform · Ansible 배포 자동화 — 핵심 정리
+# 배포 자동화를 위한 Terraform + Ansible
 
-> 기말 범위 · [기말 자료 모음](../exam/final/README.md)
-> 교안을 보고 중요한 것만 내 말로 줄여서 정리. 긴 실습 코드는 뺐다.
+> Terraform으로 서버와 네트워크를 만들고(프로비저닝), Ansible로 서버 안을 설정한다(구성 관리). 이 두 가지를 이어서 배포를 자동화하는 과목이다.
+> 함께 보기: [하이브리드 경계보안 9~10장 (State, 모듈, CI/CD)](../hybrid-security/01-하이브리드-경계보안-통합-이론-정리.md)
 
-## 한 줄 요약
-
-<mark>**Terraform으로 서버·네트워크를 만들고, Ansible로 그 서버 안을 설정한다.**</mark>
-
-- Terraform = "무엇을 만들까" (VPC, 서브넷, 보안 그룹, EC2…)
-- Ansible = "만든 서버를 쓸 수 있게 어떻게 세팅할까" (패키지 설치, 설정 파일, 서비스 시작…)
-
----
-
-## 1. IaC가 뭔지
-
-- 콘솔에서 클릭으로 만들면 → 환경마다 설정이 달라지고, 누가 뭘 바꿨는지 모르고, 똑같이 다시 만들기 어렵다
-- IaC = 인프라를 **코드로 적어두는 것**. "어떻게 만들지"가 아니라 <mark>"이런 상태여야 한다"를 적는다 (선언형)</mark>
-- 좋은 점: 똑같이 다시 만들 수 있음, Git으로 변경 기록, 코드 리뷰 가능
-- Terraform vs CloudFormation: Terraform은 여러 클라우드 지원 + **state 파일**로 관리 / CloudFormation은 AWS 전용 + 스택으로 관리
-
-## 2. 기본 명령어 순서
-
-`init → fmt → validate → plan → apply → destroy`
-
-| 명령 | 하는 일 |
+| 장 | 한 줄 |
 |---|---|
-| `init` | 처음 시작할 때. Provider(플러그인) 다운로드 |
-| `fmt` | 코드 줄맞춤 |
-| `validate` | 문법 검사 (문법만! 결과가 맞는지는 모름) |
-| `plan` | <mark>실제로 바꾸기 전에 뭐가 바뀌는지 미리 보기</mark> (`+` 생성, `~` 수정, `-` 삭제) |
-| `apply` | 실제 반영 |
-| `destroy` | 만든 거 삭제 (실습 끝나면 꼭) |
-
-- init을 다시 해야 할 때: Provider 바꿨을 때, 모듈 추가했을 때, **backend 바꿨을 때**
-- 같은 폴더의 `.tf` 파일은 <mark>전부 하나로 합쳐서 읽는다</mark> (파일 나누는 건 보기 편하려고)
-
-## 3. 블록과 Provider
-
-- `required_providers` = <mark>뭘 설치할지</mark> / `provider` 블록 = <mark>그걸 어떻게 쓸지</mark>(리전 등)
-- 버전: `~> 5.0` = 5.x는 되고 6.0부터는 안 됨
-- `.terraform.lock.hcl` = 실제 설치된 버전을 기록 → 팀원끼리 같은 버전 쓰게 해줌
-- <mark>액세스 키를 코드에 쓰면 안 된다</mark> → `aws configure` 프로필이나 IAM Role 사용
-
-## 4. Resource vs Data Source
-
-| | Resource | Data Source |
-|---|---|---|
-| 뜻 | **새로 만들고 관리** | **이미 있는 걸 찾아서 읽기** |
-| 참조 | `aws_vpc.main.id` | `data.aws_vpc.main.id` |
-| destroy 대상? | O | X |
-
-- AMI는 리전마다 ID가 달라서 Data Source로 찾는 게 좋다 (`owners`로 아마존 공식만, `most_recent`로 최신)
-- 실무 패턴: <mark>공통 네트워크는 찾아 쓰고(data), 내 서버는 만든다(resource)</mark>
-
-## 5. variable · output · locals
-
-- `variable` = 밖에서 받는 입력 (`var.이름`)
-- `output` = 결과를 밖으로 보여줌 (IP, ID 등)
-- `locals` = 안에서 반복 쓰는 값 (`local.이름`, 밖에서 못 바꿈)
-- 값 넣는 법: `terraform.tfvars`(자동으로 읽음) 또는 `-var` 옵션 (CLI가 우선)
-- 자주 틀리는 것: <mark>locals를 `var.`로 부름 → `local.`로 불러야 함</mark> / tfvars에는 `이름 = 값`만 쓴다
-
-## 6. AWS 인프라 만들기
-
-순서: VPC → 서브넷 → IGW → 라우팅 테이블 → 0.0.0.0/0 경로 → 서브넷에 연결 → 보안 그룹 → EC2
-
-- 퍼블릭 서브넷이 되려면 <mark>3가지가 다 필요</mark>: 퍼블릭 IP + IGW 연결 + 라우팅 테이블에 0.0.0.0/0 → IGW
-- `vpc_id = aws_vpc.main.id` 처럼 참조하면 <mark>그 자체가 "VPC 먼저 만들어"라는 순서 지정</mark>이 된다
-- `depends_on`은 참조로 안 드러나는 순서만 (예: NAT용 EIP는 IGW 다음에)
-
-## 7. 반복 · 조건
-
-| 상황 | 쓰는 것 |
-|---|---|
-| 같은 거 N개 | `count` (`[0]`, `[1]`…) |
-| 이름별로 하나씩, 속성이 다름 | <mark>`for_each`</mark> (`["web-a"]`…) |
-| 리소스 안의 블록 반복 (SG ingress 등) | `dynamic` |
-| 데이터 가공 | `for` 표현식 |
-
-- <mark>count는 중간 항목이 빠지면 번호가 밀려서 엉뚱한 리소스가 다시 만들어질 수 있다</mark> → 그래서 for_each를 더 씀
-- 조건부 생성: `count = var.enable ? 1 : 0`
-
-## 8. 모듈
-
-- 모듈 = 폴더 하나. 명령을 실행하는 폴더가 **root**, 불러다 쓰는 폴더가 **child**
-- <mark>함수처럼 생각하면 쉬움</mark>: variable = 입력, output = 반환값 → `module.이름.출력`으로 꺼내 씀
-- 모듈 추가·수정 후엔 `terraform init` 다시
-
-## 9. State · Backend
-
-- State = Terraform이 <mark>"내가 만든 게 실제로 뭔지" 기억하는 파일</mark>
-- 로컬 state는 내 PC에만 있어서 협업 불가 → **S3 backend**로 공유
-- **Drift** = 누가 콘솔에서 직접 바꿔서 코드·state·실제가 안 맞는 상태 → `plan`으로 발견
-- <mark>`init -reconfigure` = backend 설정 다시 잡기 / `init -migrate-state` = state를 새 위치로 옮기기</mark>
-- workspace = 같은 코드로 state만 나눔 (리소스 이름 충돌은 따로 신경 써야 함)
-- state 파일은 직접 고치지 않는다
+| 1~2장 | Terraform은 코드 + State + 실제를 비교해서 바꿀 것을 계산 |
+| 3장 | required_providers는 무엇을 설치, provider는 어떻게 사용 |
+| 4장 | resource는 만들고, data는 읽기만 |
+| 5장 | variable은 입력, output은 출력, locals는 내부 공통값 |
+| 6장 | 퍼블릭 서브넷은 공인 IP + IGW + 경로 세 가지 |
+| 7장 | 이름 있는 묶음은 for_each |
+| 8장 | 모듈로 재사용 |
+| 9장 | State는 원격 + 잠금 |
+| 10장 | Ansible은 에이전트 없이 SSH로 |
+| 11장 | Terraform 출력 → Ansible 인벤토리 |
 
 ---
 
-## 10. Ansible
+## 1~2장. IaC와 Terraform 기본
 
-- 특징: <mark>**에이전트 설치 없음(SSH로 접속)**, YAML, **멱등성**(여러 번 돌려도 결과 같음)</mark>
-- Control Node(명령 내리는 곳) / Managed Node(대상 서버, SSH + Python만 되면 됨)
-- inventory = 대상 서버 목록
-- ad-hoc: `ansible -i inv all -m ping` ← 이 ping은 <mark>네트워크 ping이 아니라 "SSH 접속 + Python 실행 되나" 확인</mark>
-- command(셸 기능 X, 안전) vs shell(파이프 등 가능)
-- playbook 결과: **ok**(이미 원하는 상태) / **changed**(바뀜) / unreachable(접속 실패) / failed(실패)
-- 두 번째 돌리면 대부분 ok → 이게 멱등성
-- copy(파일 그대로) vs <mark>template(서버마다 값 바꿔서 배포)</mark>
-- <mark>handler = 변경이 있을 때만 실행</mark> (설정 바뀌면 nginx 재시작 같은 거). notify 이름이 정확히 같아야 함
+### 한눈에 보는 용어
 
-## 11. Terraform + Ansible 같이 쓰기
+**IaC** : 인프라를 손 대신 코드로 만들고 관리하는 것
 
-1. Terraform으로 EC2 만들고 → 2. output으로 IP 출력 → 3. Ansible inventory에 넣고 → 4. playbook 실행
+**Terraform** : HashiCorp가 만든 IaC 도구. AWS, Azure 등 여러 클라우드를 같은 방식으로 다룸
 
-- 왜 Terraform 하나로 다 안 하나? 역할이 섞이면 관리가 어렵고, 서버 설정만 바꿀 땐 playbook만 다시 돌리면 되니까
-- user_data는 <mark>처음 부팅 때 한 번만</mark>, Ansible은 언제든 다시 실행 가능
+**HCL** : Terraform 설정 파일(.tf)을 쓰는 언어
+
+**State** : Terraform이 관리하는 자원 목록과 실제 ID를 적어둔 파일 (terraform.tfstate)
+
+**init / plan / apply / destroy** : 준비 / 미리보기 / 적용 / 삭제
+
+### 왜 코드로 만드나
+
+콘솔에서 클릭으로 만들면 똑같이 다시 만들기 어렵고, 누가 뭘 바꿨는지 기록이 없다. 코드로 만들면 Git에 기록이 남고, 같은 환경을 몇 번이든 만들 수 있고, 적용 전에 plan으로 검토할 수 있다.
+
+Terraform은 <mark>코드(원하는 상태) + State(내가 만든 것) + 실제 AWS를 비교해서</mark> 무엇을 만들고 바꾸고 지울지 계산한다.
+
+<details>
+<summary>📝 보충 설명 — 기본 명령 흐름</summary>
+
+- `terraform init` : Provider 플러그인 다운로드, 작업 폴더 준비. Provider나 모듈, Backend를 바꾸면 다시 실행
+- `terraform fmt` / `validate` : 코드 정렬 / 문법 검사
+- `terraform plan` : 바뀔 내용 미리보기 (실제 변경 없음)
+- `terraform apply` : 실제 적용
+- `terraform destroy` : 만든 것 전부 삭제
+
+</details>
+
+<details>
+<summary>📝 보충 설명 — Terraform vs CloudFormation</summary>
+
+- **CloudFormation**: AWS 전용, AWS가 State를 관리해줌
+- **Terraform**: 여러 클라우드 지원, State를 직접 관리해야 함
+
+</details>
 
 ---
+
+## 3장. terraform 블록과 Provider
+
+### 한눈에 보는 용어
+
+**Provider** : Terraform이 AWS 같은 서비스 API와 통신하게 해주는 플러그인
+
+**required_providers** : 어떤 Provider를 어떤 버전으로 설치할지
+
+**provider 블록** : 그 Provider를 어떻게 쓸지 (리전, 프로필)
+
+**버전 조건 ~>** : ~> 6.0이면 6.x는 허용, 7.0부터는 불허
+
+### 무엇을 설치하고, 어떻게 쓰나
+
+헷갈리기 쉬운데, <mark>required_providers는 "무엇을 설치할지", provider 블록은 "어떻게 쓸지"</mark>다. resource는 "무엇을 만들지", provider는 "어디에 만들지"라고 보면 된다.
+
+인증 정보(Access Key)는 코드에 절대 쓰지 않는다. AWS CLI 프로필이나 IAM Role을 쓴다.
+
+---
+
+## 4장. Resource와 Data Source
+
+### 한눈에 보는 용어
+
+**resource** : 새로 만들고 관리할 자원
+
+**data** : 이미 있는 자원을 읽어오기만 하는 것
+
+**참조** : 다른 자원의 값을 가져다 쓰는 것 (예: aws_vpc.main.id)
+
+### 만드는 것과 읽는 것
+
+resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는 이미 있는 걸 조회만 하고 지우지 않는다. 예를 들어 최신 Ubuntu AMI ID는 매번 바뀌니까 data로 조회해서 resource에 넣는다.
+
+참조할 때 data는 앞에 `data.`이 붙는다: `data.aws_ami.ubuntu.id`
+
+---
+
+## 5장. 변수, 출력값, 로컬값
+
+### 한눈에 보는 용어
+
+**variable** : 밖에서 넣는 입력값 (var.이름)
+
+**output** : 결과를 밖으로 보여주는 값 (terraform output)
+
+**locals** : 코드 안에서 반복해서 쓰는 공통값 (local.이름). 밖에서 못 바꿈
+
+**tfvars** : 변수 값을 모아둔 파일
+
+### 셋의 역할
+
+- variable: 환경마다 바뀌는 값 (리전, 인스턴스 크기)
+- output: 만들고 나서 알아야 하는 값 (서버 공인 IP)
+- locals: 이름 규칙, 공통 태그처럼 여러 번 쓰는 값
+
+값은 기본값, tfvars 파일, 환경 변수, 명령줄로 넣을 수 있고, 명령줄로 준 값이 우선한다. 비밀번호 같은 값은 sensitive로 표시하고 tfvars 파일을 Git에 올리지 않는다.
+
+---
+
+## 6장. AWS 퍼블릭 인프라 만들기
+
+### 한눈에 보는 용어
+
+**VPC / Subnet** : 내 사설 네트워크 / 그걸 나눈 구간
+
+**IGW** : VPC의 인터넷 연결 지점
+
+**Route Table Association** : 라우팅 테이블을 특정 서브넷에 연결하는 것
+
+**depends_on** : 참조로 드러나지 않는 순서를 직접 지정
+
+### 퍼블릭 서브넷의 세 가지 조건
+
+<mark>공인 IP 할당 + IGW가 VPC에 연결 + 그 서브넷 라우팅 테이블에 0.0.0.0/0 → IGW</mark>. 셋 중 하나만 빠져도 인터넷이 안 된다. 실습에서 라우팅 테이블을 만들기만 하고 서브넷에 연결(association)을 안 해서 막혔다.
+
+### 참조가 곧 순서
+
+`subnet_id = aws_subnet.public.id`처럼 참조하면 Terraform이 알아서 서브넷을 먼저 만든다. 참조로 안 드러나는 순서만 depends_on으로 지정한다. 남발하면 병렬로 못 만들어서 느려진다.
+
+---
+
+## 7장. 반복과 조건
+
+### 한눈에 보는 용어
+
+**count** : 숫자만큼 반복 ([0], [1]로 구분)
+
+**for_each** : 이름(키)별로 반복 (["web"], ["app"]로 구분)
+
+**조건식** : 조건 ? 참일 때 : 거짓일 때
+
+**dynamic 블록** : 안쪽 블록(보안 그룹 규칙 등)을 반복으로 만드는 것
+
+### count와 for_each
+
+count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 지워지고 다시 만들어질 수 있다. <mark>이름 있는 묶음은 for_each가 안전하다.</mark>
+
+<details>
+<summary>📝 보충 설명 — 조건부 생성</summary>
+
+`count = var.enable_bastion ? 1 : 0` → 변수가 true면 1개, false면 안 만듦. 만들어지면 주소가 `aws_instance.bastion[0]`처럼 배열 형태가 된다.
+
+</details>
+
+---
+
+## 8장. 모듈
+
+### 한눈에 보는 용어
+
+**모듈** : 재사용하려고 묶어둔 .tf 파일 폴더
+
+**Root 모듈** : terraform 명령을 실행하는 폴더
+
+**Child 모듈** : Root가 불러 쓰는 모듈
+
+### 데이터 흐름
+
+Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output으로 결과를 돌려줌 → Root가 `module.이름.출력`으로 받음. 모듈을 추가하거나 바꾸면 init을 다시 해야 한다.
+
+---
+
+## 9장. State와 Backend
+
+### 한눈에 보는 용어
+
+**Backend** : State를 저장하는 곳 (기본은 내 PC, 팀은 S3 등)
+
+**State Lock** : 동시에 두 명이 apply하지 못하게 잠그는 것
+
+**Drift** : 콘솔에서 손으로 바꿔서 실제와 코드가 달라진 상태
+
+**Workspace** : 같은 코드로 State를 여러 개 나눠 쓰는 기능
+
+### State를 원격에 두는 이유
+
+내 PC에 State가 있으면 팀원이 못 쓰고, PC가 고장 나면 사라지고, 둘이 동시에 apply하면 꼬인다. 그래서 <mark>S3 같은 원격 Backend + 잠금</mark>을 쓴다. State에는 비밀값이 평문으로 들어갈 수 있어서 Git에 올리면 안 된다.
+
+<details>
+<summary>📝 보충 설명 — state 명령과 Backend 옮기기</summary>
+
+- `terraform state list` : 관리 중인 자원 목록
+- `terraform state show 주소` : 자원 상세
+- Backend 설정을 바꿀 때: `init -reconfigure`는 새로 시작(기존 State 안 옮김), `init -migrate-state`는 기존 State를 새 곳으로 옮김
+
+</details>
+
+---
+
+## 10장. Ansible
+
+### 한눈에 보는 용어
+
+**Ansible** : 여러 서버에 설치·설정 작업을 자동으로 하는 구성 관리 도구
+
+**Agentless** : 서버에 따로 프로그램을 안 깔고 SSH로 접속해서 작업
+
+**Inventory** : 작업할 서버 목록
+
+**Playbook** : 할 일을 순서대로 적은 YAML 파일
+
+**Module** : Ansible의 작업 단위 (apt, copy, service 등)
+
+**멱등성** : 여러 번 실행해도 결과가 같음. 이미 되어 있으면 안 바꿈
+
+**Handler** : 설정이 실제로 바뀌었을 때만 실행되는 작업 (예: 서비스 재시작)
+
+### 왜 Ansible인가
+
+서버 10대에 nginx를 깔고 설정 파일을 넣는 걸 손으로 하면 실수가 생긴다. Ansible은 SSH로 접속해서 Playbook에 적힌 대로 한다. 이미 설치돼 있으면 건너뛴다(멱등성).
+
+<details>
+<summary>📝 보충 설명 — 실행 결과 읽기</summary>
+
+- **ok**: 이미 원하는 상태라 안 바꿈
+- **changed**: 실제로 바꿈
+- **failed**: 실패
+- **unreachable**: SSH 접속 실패 → 키, 사용자, 보안 그룹 22번 확인
+- 두 번째 실행했는데 changed가 계속 나오면 멱등성이 깨진 것
+
+</details>
+
+### copy와 template, Handler
+
+copy는 파일을 그대로 복사하고, template은 변수를 채워서(Jinja2) 서버마다 다른 파일을 만든다. 설정 파일이 바뀌었을 때만 서비스를 재시작하려면 Handler를 쓴다. 매번 재시작하면 서비스가 불필요하게 끊긴다.
+
+---
+
+## 11장. Terraform + Ansible 연계
+
+<mark>Terraform은 서버를 만들고, Ansible은 서버 안을 설정한다.</mark> Terraform의 output(서버 IP)으로 Ansible inventory를 만들어서 이어준다.
+
+<details>
+<summary>📝 보충 설명 — Terraform provisioner로 다 하면 안 되나</summary>
+
+Terraform에도 서버 안에서 명령을 실행하는 provisioner가 있지만, 실패하면 자원 상태가 애매해지고 다시 실행하기 어렵다. 그래서 공식적으로도 최후의 수단으로 본다. 서버 안 설정은 Ansible이나 user_data에 맡기는 게 낫다.
+
+- **user_data**: 서버가 처음 켜질 때 한 번 실행되는 스크립트. 간단한 초기 설정용
+- **Ansible**: 언제든 다시 실행할 수 있고 멱등성이 있음. 지속적인 구성 관리용
+
+</details>
 
 ## 정리
 
-- plan = 미리 보기, validate = 문법만, init 다시 = Provider·모듈·backend 변경 시
-- required_providers(설치) vs provider(사용), `~> 5.0`
-- Resource(만듦) vs Data(찾음, `data.`)
-- `var.` / `local.` / output
-- 퍼블릭 서브넷 3조건, 참조 = 순서
-- count(번호 밀림) vs for_each(키), dynamic(내부 블록)
-- reconfigure(재연결) vs migrate-state(이동), drift는 plan으로
-- Ansible: 에이전트 없음 · SSH · 멱등성, ping ≠ 네트워크 ping, handler는 바뀔 때만
+- Terraform은 코드 + State + 실제를 비교
+- resource는 만들고 data는 읽기만
+- 퍼블릭 서브넷 = 공인 IP + IGW + 경로
+- 이름 있는 묶음은 for_each
+- State는 원격 + 잠금, Git에 올리지 않기
+- Terraform은 만들고 Ansible은 설정
