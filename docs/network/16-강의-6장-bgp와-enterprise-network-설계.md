@@ -24,7 +24,7 @@
 
 OSPF는 회사 안에서 모든 라우터가 같은 지도를 가지는 방식이라, 인터넷처럼 수많은 조직이 섞인 곳에서는 못 쓴다. 각 조직은 자기 내부를 공개하고 싶지도 않고, 자기 정책대로 경로를 고르고 싶어 한다. 그래서 조직 사이에는 BGP를 쓴다.
 
-그렇다고 모든 회사가 BGP가 필요한 건 아니다. <mark>통신사 하나, 출구 하나라면 기본 경로 한 줄이면 충분하다.</mark> 통신사를 둘 이상 쓰거나 자기 IP 대역을 직접 광고할 때 필요하다.
+그렇다고 모든 회사가 BGP가 필요한 건 아니다. <mark>**통신사 하나, 출구 하나라면 기본 경로 한 줄이면 충분하다.**</mark> 통신사를 둘 이상 쓰거나 자기 IP 대역을 직접 광고할 때 필요하다.
 
 <details>
 <summary>📝 보충 설명 — OSPF와 BGP 비교</summary>
@@ -44,11 +44,11 @@ OSPF는 회사 안에서 모든 라우터가 같은 지도를 가지는 방식�
 - **eBGP**: 다른 회사와의 창구. 보통 바로 연결된 링크 IP로 이웃을 맺는다
 - **iBGP**: 같은 회사 라우터끼리. 루프백으로 이웃을 맺고(update-source), 끊기지 않게 한다
 
-iBGP로 받은 경로는 다른 iBGP 이웃에게 다시 넘기지 않는 규칙이 있어서, iBGP 라우터끼리는 전부 서로 연결(Full Mesh)하거나 Route Reflector를 쓴다.
+iBGP로 받은 경로는 다른 iBGP 이웃에게 다시 넘기지 않는 규칙이 있어서, <mark>**iBGP 라우터끼리는 전부 서로 연결(Full Mesh)하거나 Route Reflector를 쓴다**</mark>.
 
 ## 3. 이웃 상태
 
-Idle → Connect → Active → OpenSent → OpenConfirm → **Established**가 되면 성공이다. <mark>Active는 "활발히 잘 됨"이 아니라 연결을 계속 시도 중이라는 뜻</mark>이다. 이웃 IP로 ping부터 해본다.
+Idle → Connect → Active → OpenSent → OpenConfirm → **Established**가 되면 성공이다. <mark>**Active는 "활발히 잘 됨"이 아니라 연결을 계속 시도 중이라는 뜻**</mark>이다. 이웃 IP로 ping부터 해본다.
 
 <details>
 <summary>📝 보충 설명 — show ip bgp에는 있는데 라우팅 표에 없다면</summary>
@@ -65,7 +65,7 @@ Idle → Connect → Active → OpenSent → OpenConfirm → **Established**가 
 - **Distribution**: Access를 모으고 정책(ACL, VLAN 간 라우팅)을 적용
 - **Core**: 빠르게 전달만
 
-Core에 복잡한 규칙을 몰아넣으면 실수 하나가 회사 전체로 번진다. 규칙은 Distribution이나 경계 장비에 둔다.
+Core에 복잡한 규칙을 몰아넣으면 실수 하나가 회사 전체로 번진다. <mark>**규칙은 Distribution이나 경계 장비에 둔다**</mark>.
 
 ## 정리
 

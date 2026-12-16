@@ -24,13 +24,13 @@
 
 ## 1. 스위치는 어떻게 배우나
 
-프레임이 들어오면 <mark>출발지 MAC을 보고 "이 MAC은 이 포트에 있구나" 배우고, 목적지 MAC을 보고 보낼 포트를 정한다.</mark> 표에 없으면 같은 VLAN의 모든 포트로 뿌린다(Flooding). 300초 동안 안 쓰이면 표에서 지운다.
+프레임이 들어오면 <mark>**출발지 MAC을 보고 "이 MAC은 이 포트에 있구나" 배우고, 목적지 MAC을 보고 보낼 포트를 정한다.**</mark> 표에 없으면 같은 VLAN의 모든 포트로 뿌린다(Flooding). 300초 동안 안 쓰이면 표에서 지운다.
 
 ## 2. VLAN을 왜 쓰나
 
 브로드캐스트는 네트워크 전체에 퍼진다. PC가 많아지면 브로드캐스트가 너무 많아지고, 부서 간 분리도 안 된다. VLAN으로 나누면 브로드캐스트가 그 VLAN 안에서만 돈다.
 
-<mark>VLAN 1개 = 서브넷 1개 = 브로드캐스트 도메인 1개</mark>로 기억한다. 다른 VLAN끼리는 라우터(또는 L3 스위치)를 거쳐야 통신된다.
+<mark>**VLAN 1개 = 서브넷 1개 = 브로드캐스트 도메인 1개**</mark>로 기억한다. <mark>**다른 VLAN끼리는 라우터(또는 L3 스위치)를 거쳐야 통신된다**</mark>.
 
 <details>
 <summary>📝 보충 설명 — 충돌 도메인과 브로드캐스트 도메인</summary>
@@ -42,7 +42,7 @@
 
 ## 3. Access와 Trunk
 
-PC 쪽은 Access(VLAN 하나, 태그 없음), 스위치끼리는 Trunk(여러 VLAN, 802.1Q 태그 4바이트)다. Trunk는 허용 VLAN 목록과 Native VLAN이 양쪽에서 같아야 한다.
+PC 쪽은 Access(VLAN 하나, 태그 없음), 스위치끼리는 Trunk(여러 VLAN, 802.1Q 태그 4바이트)다. <mark>**Trunk는 허용 VLAN 목록과 Native VLAN이 양쪽에서 같아야 한다**</mark>.
 
 <details>
 <summary>📝 보충 설명 — 다른 VLAN끼리 통신하는 방법</summary>

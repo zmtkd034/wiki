@@ -19,14 +19,14 @@
 |---|---|
 | 주소 중복 경고 | R6에 R5 주소를 잘못 넣음 |
 | 인터페이스가 administratively down | no shutdown 빠뜨림 |
-| ping은 되는데 이웃이 안 생김 | OSPF network 줄에 대역 오타 |
+| ping은 되는데 이웃이 안 생김 | <mark>**OSPF network 줄에 대역 오타**</mark> |
 | 다른 라우터 루프백이 경로표에 없음 | 그 라우터에 루프백을 안 만듦 |
 | % Invalid input | 설정 모드에서 show를 침 → 앞에 do 붙이기 |
 | Neighbor ID가 루프백이 아님 | OSPF를 켤 때 루프백이 없었음 (통신엔 상관없음) |
 
 ## 배운 것
 
-<mark>ping은 되는데 이웃이 안 생기면 OSPF 설정 문제, ping도 안 되면 IP나 인터페이스 문제.</mark> 이 구분 하나로 원인 범위가 확 줄어든다.
+<mark>**ping은 되는데 이웃이 안 생기면 OSPF 설정 문제, ping도 안 되면 IP나 인터페이스 문제.**</mark> 이 구분 하나로 원인 범위가 확 줄어든다.
 
 <details>
 <summary>📝 보충 설명 — 막혔을 때 점검 순서</summary>

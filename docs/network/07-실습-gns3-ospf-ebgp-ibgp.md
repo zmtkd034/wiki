@@ -4,7 +4,7 @@
 
 ## 순서
 
-<mark>IP 설정(no shutdown) → OSPF(회사 안, 루프백 포함) → BGP</mark>. 순서를 지키지 않으면 BGP 이웃이 안 맺어진다. iBGP는 루프백으로 이웃을 맺는데, 루프백까지 가는 길을 OSPF가 먼저 알려줘야 하기 때문이다.
+<mark>**IP 설정(no shutdown) → OSPF(회사 안, 루프백 포함) → BGP**</mark>. 순서를 지키지 않으면 BGP 이웃이 안 맺어진다. iBGP는 루프백으로 이웃을 맺는데, <mark>**루프백까지 가는 길을 OSPF가 먼저 알려줘야 하기 때문이다**</mark>.
 
 ## 설정 포인트
 
@@ -27,4 +27,4 @@ eBGP로 받은 경로의 Next Hop은 상대 회사 라우터 주소다. 이걸 �
 
 `show ip bgp summary`(이웃 상태) → `show ip bgp`(받은 경로) → `ping 목적지 source 내루프백` → 끝나면 `wr`로 저장
 
-ping할 때 source를 루프백으로 지정하는 이유는, 상대가 돌아오는 길을 아는 주소로 보내야 응답이 오기 때문이다.
+ping할 때 source를 루프백으로 지정하는 이유는, <mark>**상대가 돌아오는 길을 아는 주소로 보내야 응답이 오기 때문이다**</mark>.
