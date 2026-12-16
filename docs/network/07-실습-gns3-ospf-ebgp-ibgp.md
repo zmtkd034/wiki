@@ -1,18 +1,30 @@
-# 실습: GNS3로 OSPF + eBGP/iBGP
+# 실습 — GNS3 OSPF + eBGP + iBGP
+
+> 회사 안은 OSPF, 회사 사이는 BGP로 연결해본 실습이다.
 
 ## 순서
 
-<mark>IP 설정 → OSPF(AS 안에서만) → BGP</mark> 순서로 하나씩. 한 번에 다 하면 어디서 막혔는지 모름
+<mark>IP 설정(no shutdown) → OSPF(회사 안, 루프백 포함) → BGP</mark>. 순서를 지키지 않으면 BGP 이웃이 안 맺어진다. iBGP는 루프백으로 이웃을 맺는데, 루프백까지 가는 길을 OSPF가 먼저 알려줘야 하기 때문이다.
 
-## 헷갈렸던 것
+## 설정 포인트
 
-- **eBGP / iBGP 구분**: `remote-as` 숫자가 내 AS랑 다르면 eBGP, 같으면 iBGP. 이것만 보면 됨
-- **iBGP는 루프백으로 이웃** 맺고 `update-source lo0` 필수 → 없으면 엉뚱한 IP로 연결 시도해서 안 붙음
-- **next-hop-self**: eBGP로 받은 경로를 iBGP로 넘길 때 다음 홉이 외부 IP 그대로라 <mark>안쪽 라우터가 그 IP를 몰라서 못 씀</mark> → 경계 라우터에 next-hop-self
-- **중간 라우터도 BGP 필요**: 트래픽이 지나가는 라우터가 목적지를 모르면 버림
-- `network` 명령은 <mark>"라우팅 테이블에 정확히 있는 것"만 광고</mark>한다 (켜는 게 아니라 올리는 것)
-- 확인 ping은 `source 루프백`을 붙여야 함 → 상대가 내 루프백으로 돌아오는 길을 알기 때문
+| 항목 | 내용 |
+|---|---|
+| eBGP | remote-as가 다른 번호, 바로 연결된 링크 IP로 이웃 |
+| iBGP | remote-as가 같은 번호, 루프백으로 이웃 + update-source lo0 |
+| 경계 라우터 | eBGP로 받은 경로를 iBGP로 넘길 때 next-hop-self |
+| 경유 라우터 | 트래픽이 지나가는 중간 라우터도 BGP 경로가 필요 |
+| 광고 | network 명령의 대역과 마스크가 라우팅 표에 정확히 있어야 광고됨 |
+
+<details>
+<summary>📝 보충 설명 — next-hop-self가 왜 필요한가</summary>
+
+eBGP로 받은 경로의 Next Hop은 상대 회사 라우터 주소다. 이걸 그대로 iBGP로 넘기면 내부 라우터들은 그 외부 주소로 가는 길을 몰라서 경로를 못 쓴다. 경계 라우터가 "Next Hop은 나야"라고 바꿔서 넘겨주는 게 next-hop-self다.
+
+</details>
 
 ## 확인 순서
 
-`show ip bgp summary` (이웃) → `show ip bgp` (받은 경로) → `ping 목적지 source 루프백`
+`show ip bgp summary`(이웃 상태) → `show ip bgp`(받은 경로) → `ping 목적지 source 내루프백` → 끝나면 `wr`로 저장
+
+ping할 때 source를 루프백으로 지정하는 이유는, 상대가 돌아오는 길을 아는 주소로 보내야 응답이 오기 때문이다.

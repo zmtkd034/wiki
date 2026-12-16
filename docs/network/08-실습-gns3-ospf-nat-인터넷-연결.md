@@ -1,17 +1,25 @@
-# 실습: OSPF + NAT로 내부 PC를 인터넷에 연결
+# 실습 — GNS3 OSPF + NAT로 인터넷 연결
 
-## 인터넷에 나가려면 필요한 것
+> 내부 사설망 PC들이 OSPF와 NAT를 거쳐 인터넷에 나가게 만든 실습이다.
 
-1. PC에 IP·게이트웨이
-2. 중간 라우터에 <mark>기본 경로(0.0.0.0/0)</mark> → 출구 라우터에서 `default-information originate`로 OSPF에 뿌림
-3. 출구 라우터 NAT: 인터넷 쪽 `nat outside`, 안쪽 `nat inside`, ACL로 대역 지정 → `overload`(PAT)
-4. <mark>돌아오는 길</mark>: 내부 대역이 OSPF에 들어가 있어야 응답이 돌아옴
+## 핵심 설정
 
-## 실제로 막혔던 것
+| 장비 | 할 일 |
+|---|---|
+| PC | IP, 마스크, 게이트웨이 입력 후 저장 (게이트웨이는 라우터에서 확인하고) |
+| 중간 라우터 | 기본 경로 필요 → 출구 라우터에서 default-information originate로 OSPF에 뿌려줌 |
+| 출구 라우터 | 인터넷 쪽 nat outside, 내부 쪽 nat inside, ACL로 대역 지정 후 overload |
 
-- PC에 IP가 안 들어가 있었음
-- 중간 라우터에 기본 경로가 없었음 → originate는 <mark>출구 라우터에 기본 경로가 있어야</mark> 뿌려진다
+## 배운 것
 
-## 어디서 막혔는지 찾기
+- 출구 라우터에서 nat inside는 <mark>사설망이 들어오는 모든 인터페이스</mark>에 걸어야 한다. 하나 빠뜨리면 그쪽 PC만 인터넷이 안 된다
+- 응답이 돌아오려면 내부 대역들이 OSPF에 다 들어가 있어야 한다
+- 원인 찾기: PC에서 traceroute → 마지막으로 응답한 장비의 다음 장비가 문제 → 거기서 `show ip route`, `show ip nat translations`
+- 리눅스는 설정 파일을 고치면 적용(apply)하고 `ip route`로 실제 반영됐는지 확인
 
-PC에서 trace → 마지막으로 응답한 장비의 **다음** 장비 확인 → `show ip route`, `show ip nat translations`
+<details>
+<summary>📝 보충 설명 — default-information originate</summary>
+
+출구 라우터에만 인터넷으로 가는 기본 경로(0.0.0.0/0)가 있으면 내부 라우터들은 인터넷 가는 길을 모른다. 이 명령을 쓰면 출구 라우터가 OSPF로 "인터넷 가려면 나한테 와"라고 기본 경로를 뿌려준다. always 옵션은 자기한테 기본 경로가 없어도 뿌리니까 조심해야 한다.
+
+</details>
