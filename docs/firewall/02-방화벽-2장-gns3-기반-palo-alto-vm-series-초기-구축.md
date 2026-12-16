@@ -56,7 +56,7 @@ PA-VM은 <mark>첫 번째 네트워크 어댑터(Adapter 0)가 관리 포트</ma
 
 </details>
 
-## 시험 전에 이것만
+## 정리
 
 - Adapter 0 = 관리 포트
 - 관리망은 Host-Only, 고정 IP
