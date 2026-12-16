@@ -36,7 +36,7 @@
 
 콘솔에서 클릭으로 만들면 똑같이 다시 만들기 어렵고, 누가 뭘 바꿨는지 기록이 없다. 코드로 만들면 Git에 기록이 남고, 같은 환경을 몇 번이든 만들 수 있고, 적용 전에 plan으로 검토할 수 있다.
 
-Terraform은 <mark>코드(원하는 상태) + State(내가 만든 것) + 실제 AWS를 비교해서</mark> 무엇을 만들고 바꾸고 지울지 계산한다.
+Terraform은 <mark>**코드(원하는 상태) + State(내가 만든 것) + 실제 AWS를 비교해서**</mark> 무엇을 만들고 바꾸고 지울지 계산한다.
 
 <details>
 <summary>📝 보충 설명 — 기본 명령 흐름</summary>
@@ -73,9 +73,9 @@ Terraform은 <mark>코드(원하는 상태) + State(내가 만든 것) + 실제 
 
 ### 무엇을 설치하고, 어떻게 쓰나
 
-헷갈리기 쉬운데, <mark>required_providers는 "무엇을 설치할지", provider 블록은 "어떻게 쓸지"</mark>다. resource는 "무엇을 만들지", provider는 "어디에 만들지"라고 보면 된다.
+헷갈리기 쉬운데, <mark>**required_providers는 "무엇을 설치할지", provider 블록은 "어떻게 쓸지"**</mark>다. resource는 "무엇을 만들지", provider는 "어디에 만들지"라고 보면 된다.
 
-인증 정보(Access Key)는 코드에 절대 쓰지 않는다. AWS CLI 프로필이나 IAM Role을 쓴다.
+<mark>**인증 정보(Access Key)는 코드에 절대 쓰지 않는다**</mark>. AWS CLI 프로필이나 IAM Role을 쓴다.
 
 ---
 
@@ -115,7 +115,7 @@ resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는
 - output: 만들고 나서 알아야 하는 값 (서버 공인 IP)
 - locals: 이름 규칙, 공통 태그처럼 여러 번 쓰는 값
 
-값은 기본값, tfvars 파일, 환경 변수, 명령줄로 넣을 수 있고, 명령줄로 준 값이 우선한다. 비밀번호 같은 값은 sensitive로 표시하고 tfvars 파일을 Git에 올리지 않는다.
+값은 기본값, tfvars 파일, 환경 변수, 명령줄로 넣을 수 있고, 명령줄로 준 값이 우선한다. <mark>**비밀번호 같은 값은 sensitive로 표시하고 tfvars 파일을 Git에 올리지 않는다**</mark>.
 
 ---
 
@@ -133,7 +133,7 @@ resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는
 
 ### 퍼블릭 서브넷의 세 가지 조건
 
-<mark>공인 IP 할당 + IGW가 VPC에 연결 + 그 서브넷 라우팅 테이블에 0.0.0.0/0 → IGW</mark>. 셋 중 하나만 빠져도 인터넷이 안 된다. 실습에서 라우팅 테이블을 만들기만 하고 서브넷에 연결(association)을 안 해서 막혔다.
+<mark>**공인 IP 할당 + IGW가 VPC에 연결 + 그 서브넷 라우팅 테이블에 0.0.0.0/0 → IGW**</mark>. 셋 중 하나만 빠져도 인터넷이 안 된다. <mark>**실습에서 라우팅 테이블을 만들기만 하고 서브넷에 연결(association)을 안 해서 막혔다**</mark>.
 
 ### 참조가 곧 순서
 
@@ -155,7 +155,7 @@ resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는
 
 ### count와 for_each
 
-count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 지워지고 다시 만들어질 수 있다. <mark>이름 있는 묶음은 for_each가 안전하다.</mark>
+count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 지워지고 다시 만들어질 수 있다. <mark>**이름 있는 묶음은 for_each가 안전하다.**</mark>
 
 <details>
 <summary>📝 보충 설명 — 조건부 생성</summary>
@@ -178,7 +178,7 @@ count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 
 
 ### 데이터 흐름
 
-Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output으로 결과를 돌려줌 → Root가 `module.이름.출력`으로 받음. 모듈을 추가하거나 바꾸면 init을 다시 해야 한다.
+Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output으로 결과를 돌려줌 → Root가 `module.이름.출력`으로 받음. <mark>**모듈을 추가하거나 바꾸면 init을 다시 해야 한다**</mark>.
 
 ---
 
@@ -196,7 +196,7 @@ Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output
 
 ### State를 원격에 두는 이유
 
-내 PC에 State가 있으면 팀원이 못 쓰고, PC가 고장 나면 사라지고, 둘이 동시에 apply하면 꼬인다. 그래서 <mark>S3 같은 원격 Backend + 잠금</mark>을 쓴다. State에는 비밀값이 평문으로 들어갈 수 있어서 Git에 올리면 안 된다.
+내 PC에 State가 있으면 팀원이 못 쓰고, PC가 고장 나면 사라지고, 둘이 동시에 apply하면 꼬인다. 그래서 <mark>**S3 같은 원격 Backend + 잠금**</mark>을 쓴다. <mark>**State에는 비밀값이 평문으로 들어갈 수 있어서 Git에 올리면 안 된다**</mark>.
 
 <details>
 <summary>📝 보충 설명 — state 명령과 Backend 옮기기</summary>
@@ -244,13 +244,13 @@ Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output
 
 ### copy와 template, Handler
 
-copy는 파일을 그대로 복사하고, template은 변수를 채워서(Jinja2) 서버마다 다른 파일을 만든다. 설정 파일이 바뀌었을 때만 서비스를 재시작하려면 Handler를 쓴다. 매번 재시작하면 서비스가 불필요하게 끊긴다.
+copy는 파일을 그대로 복사하고, template은 변수를 채워서(Jinja2) 서버마다 다른 파일을 만든다. <mark>**설정 파일이 바뀌었을 때만 서비스를 재시작하려면 Handler를 쓴다**</mark>. 매번 재시작하면 서비스가 불필요하게 끊긴다.
 
 ---
 
 ## 11장. Terraform + Ansible 연계
 
-<mark>Terraform은 서버를 만들고, Ansible은 서버 안을 설정한다.</mark> Terraform의 output(서버 IP)으로 Ansible inventory를 만들어서 이어준다.
+<mark>**Terraform은 서버를 만들고, Ansible은 서버 안을 설정한다.**</mark> Terraform의 output(서버 IP)으로 Ansible inventory를 만들어서 이어준다.
 
 <details>
 <summary>📝 보충 설명 — Terraform provisioner로 다 하면 안 되나</summary>
