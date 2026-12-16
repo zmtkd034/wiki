@@ -119,7 +119,7 @@
 
 ---
 
-## 시험 전에 이것만
+## 정리
 
 - plan = 미리 보기, validate = 문법만, init 다시 = Provider·모듈·backend 변경 시
 - required_providers(설치) vs provider(사용), `~> 5.0`
