@@ -38,15 +38,15 @@
 VM은 OS를 통째로 하나 더 띄운다. 컨테이너는 <mark>**호스트 OS 커널을 같이 쓰면서 프로세스만 격리**</mark>한다. 그래서 가볍고 빨리 뜬다. 컨테이너 안에서 ps를 치면 자기 프로세스만 보인다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    subgraph VMS["🖥️ VM"]
+    subgraph VMS["🖥️<br/>VM"]
         direction TB
-        a1("🧩 앱"):::pc --> o1("💿 게스트 OS 통째로"):::fw --> h1("🧱 하이퍼바이저"):::srv
+        a1("🧩<br/>앱"):::pc --> o1("💿<br/>게스트 OS 통째로"):::fw --> h1("🧱<br/>하이퍼바이저"):::srv
     end
-    subgraph CTS["📦 컨테이너"]
+    subgraph CTS["📦<br/>컨테이너"]
         direction TB
-        a2("🧩 앱"):::pc --> k2("🐧 호스트 커널 공유"):::net
+        a2("🧩<br/>앱"):::pc --> k2("🐧<br/>호스트 커널 공유"):::net
     end
     VMS ~~~ CTS
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
@@ -76,13 +76,13 @@ flowchart LR
 실행할 때 이런 옵션을 붙인다: 일반 사용자로 실행, 읽기 전용 파일시스템(--read-only), 권한 전부 빼기(--cap-drop ALL), 권한 상승 금지(no-new-privileges), CPU·메모리 상한.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    C("📦 컨테이너"):::pc --- O1("👤 일반 사용자"):::net
-    C --- O2("📖 --read-only"):::net
-    C --- O3("✂️ --cap-drop ALL"):::net
-    C --- O4("🚫 no-new-privileges"):::net
-    C --- O5("📏 CPU·메모리 상한"):::net
+    C("📦<br/>컨테이너"):::pc --- O1("👤<br/>일반 사용자"):::net
+    C --- O2("📖<br/>--read-only"):::net
+    C --- O3("✂️<br/>--cap-drop ALL"):::net
+    C --- O4("🚫<br/>no-new-privileges"):::net
+    C --- O5("📏<br/>CPU·메모리 상한"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -121,11 +121,11 @@ Dockerfile에서 비밀 파일을 복사했다가 다음 줄에서 rm으로 지�
 - <mark>**태그 불변성**</mark>: 공격자가 푸시 권한을 얻어 v1 태그에 악성 이미지를 덮어쓰면, 다음에 Task가 재시작될 때 악성 이미지가 뜬다. 덮어쓰기를 막아둔다
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    D("👩‍💻 개발자"):::pc -->|"push v1"| E("🗄️ ECR<br/>스캔 · 태그 불변"):::fw
-    ATT("😈 공격자"):::bad -.->|"v1 덮어쓰기 거부"| E
-    E -->|"pull"| ECS("🚀 ECS Task"):::net
+    D("👩‍💻<br/>개발자"):::pc -->|"push v1"| E("🗄️<br/>ECR<br/>스캔 · 태그 불변"):::fw
+    ATT("😈<br/>공격자"):::bad -.->|"v1 덮어쓰기 거부"| E
+    E -->|"pull"| ECS("🚀<br/>ECS Task"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -141,10 +141,10 @@ flowchart LR
 | Task 역할 | 앱 코드 | 앱이 S3, DB 등에 접근 |
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    PLAT("⚙️ ECS 플랫폼"):::srv -->|"실행 역할"| ECR("🗄️ ECR·로그·비밀값"):::fw
-    APP("🧩 앱 코드"):::pc -->|"Task 역할"| S3("🪣 S3·DB"):::net
+    PLAT("⚙️<br/>ECS 플랫폼"):::srv -->|"실행 역할"| ECR("🗄️<br/>ECR·로그·비밀값"):::fw
+    APP("🧩<br/>앱 코드"):::pc -->|"Task 역할"| S3("🪣<br/>S3·DB"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -184,11 +184,11 @@ flowchart LR
 최소 100%, 최대 200%로 두면 새 버전을 다 띄운 뒤 옛 버전을 끈다. <mark>**배포 중에는 두 버전이 같이 돌기 때문에 서로 호환되게 만들어야 한다**</mark>. 새 버전이 계속 실패하면 회로 차단기가 자동으로 되돌린다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    V1("📦 v1"):::pc --> MIX("🔀 v1 + v2 같이 돎"):::srv --> Q{"v2 정상?"}:::fw
-    Q -->|"예"| V2("✅ v2로 교체 완료"):::net
-    Q -->|"계속 실패"| RB("↩️ 회로 차단기<br/>v1로 롤백"):::bad
+    V1("📦<br/>v1"):::pc --> MIX("🔀<br/>v1 + v2 같이 돎"):::srv --> Q{"v2 정상?"}:::fw
+    Q -->|"예"| V2("✅<br/>v2로 교체 완료"):::net
+    Q -->|"계속 실패"| RB("↩️<br/>회로 차단기<br/>v1로 롤백"):::bad
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
