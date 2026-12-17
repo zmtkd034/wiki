@@ -50,12 +50,12 @@
 리눅스 파일은 소유자 / 그룹 / 기타 사용자별로 rwx 권한이 있다. 예를 들어 `rw-r-----`는 소유자는 읽기·쓰기, 그룹은 읽기만, 나머지는 아무것도 못 한다는 뜻이다. 이게 바로 접근 통제다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    F("📄 key.pem<br/>rw- --- ---"):::srv
-    F --- O("👤 소유자<br/>읽기·쓰기 ✅"):::net
-    F --- G("👥 그룹<br/>없음 ❌"):::bad
-    F --- X("🌍 기타<br/>없음 ❌"):::bad
+    F("📄<br/>key.pem<br/>rw- --- ---"):::srv
+    F --- O("👤<br/>소유자<br/>읽기·쓰기 ✅"):::net
+    F --- G("👥<br/>그룹<br/>없음 ❌"):::bad
+    F --- X("🌍<br/>기타<br/>없음 ❌"):::bad
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -83,9 +83,9 @@ sudo를 습관처럼 쓰면 root 소유 파일이 섞여서 나중에 일반 사
 `systemctl status 서비스명`으로 상태를 보고, 그 다음 로그를 본다(`journalctl -u 서비스명`). <mark>**상태 → 로그 순서로**</mark>.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🔎 systemctl status"):::srv --> B("📜 journalctl -u 로그"):::pc --> C("🔧 고치고 restart"):::net
+    A("🔎<br/>systemctl status"):::srv --> B("📜<br/>journalctl -u 로그"):::pc --> C("🔧<br/>고치고 restart"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

@@ -47,16 +47,16 @@
 - Full: 전부 VPN으로 → 회사 보안 장비를 다 거치지만 느림
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart TB
-    subgraph SPL["✂️ Split Tunnel"]
+    subgraph SPL["✂️<br/>Split Tunnel"]
         direction LR
-        L1("💻 노트북"):::pc --> V1("🔒 VPN"):::fw --> C1("🏢 회사망"):::srv
-        L1 --> I1(("🌐 인터넷 직접")):::net
+        L1("💻<br/>노트북"):::pc --> V1("🔒<br/>VPN"):::fw --> C1("🏢<br/>회사망"):::srv
+        L1 --> I1(("🌐<br/>인터넷 직접")):::net
     end
-    subgraph FUL["📦 Full Tunnel"]
+    subgraph FUL["📦<br/>Full Tunnel"]
         direction LR
-        L2("💻 노트북"):::pc --> V2("🔒 VPN"):::fw --> C2("🏢 회사 거쳐서<br/>회사망·인터넷 전부"):::srv
+        L2("💻<br/>노트북"):::pc --> V2("🔒<br/>VPN"):::fw --> C2("🏢<br/>회사 거쳐서<br/>회사망·인터넷 전부"):::srv
     end
     SPL ~~~ FUL
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
@@ -71,7 +71,7 @@ flowchart TB
 실습에서 막힌 곳이다. VPN 접속자는 10.8.0.x 주소를 받는데, 내부 서버는 이 대역을 모른다. 그래서 <mark>**내부 서버(또는 그 라우터)에 "10.8.0.0/24는 VPN 서버로" 경로를 넣어야 응답이 돌아간다.**</mark> <mark>**VPN Pool은 회사망이나 집 공유기 대역(192.168.0.x)과 겹치지 않게 정한다**</mark>.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
 sequenceDiagram
     autonumber
     participant L as 💻 노트북 10.8.0.6
