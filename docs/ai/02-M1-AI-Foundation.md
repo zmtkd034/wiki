@@ -2,6 +2,13 @@
 
 > 생성형 AI가 어떻게 동작하는지, 회사에서 쓸 때 무엇을 조심해야 하는지 배운다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - LLM = 다음 단어 확률 예측, 환각 가능
+> - 검증 책임은 사람
+> - 최신 정보는 RAG
+> - API 키는 환경 변수, 노출 시 재발급
+
 ## 한눈에 보는 용어
 
 **LLM** : 대규모 언어 모델. 다음에 올 단어를 확률로 예측하는 AI (GPT, Claude 등)
@@ -28,12 +35,37 @@
 
 LLM은 <mark>**다음에 올 단어를 확률로 예측**</mark>해서 문장을 만든다. 그래서 그럴듯하지만 틀린 답(환각)이 나올 수 있다. 오류는 사실 오류, 논리 오류, 맥락 오류 세 종류가 있고, <mark>**검증 책임은 사람에게 있다**</mark>.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    I("💬 오늘 날씨가"):::pc --> L("🤖 LLM<br/>다음 단어 확률"):::fw
+    L --> W1("좋다 60%"):::net
+    L --> W2("흐리다 30%"):::srv
+    L --> W3("바나나 1%"):::bad
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 요즘 필요한 사람은 AI를 잘 쓰는 사람보다 AI 결과를 설계하고 검증할 수 있는 사람이다.
 
 ## 2. 최신 정보를 넣는 두 가지 방법
 
 - **Fine-tuning**: 모델을 다시 학습시킴. 느리고 비싸고, 최신화하려면 또 학습해야 함
 - **RAG**: 답할 때마다 자료를 검색해서 붙여줌. <mark>**최신 정보를 쓸 수 있고 출처를 보여줄 수 있고 학습 비용이 없다**</mark>
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    Q(["❓ 질문"]):::pc --> S("🔎 문서 검색<br/>벡터 DB"):::srv --> C("📎 질문 + 찾은 문서"):::srv --> L("🤖 LLM"):::fw --> A(["💬 출처 있는 답"]):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — RAG는 어떻게 동작하나</summary>

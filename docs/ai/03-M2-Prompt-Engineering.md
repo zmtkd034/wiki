@@ -2,6 +2,13 @@
 
 > AI에게 원하는 결과를 정확하게 받아내는 질문법과, 그 결과를 검사하는 법을 배운다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - 역할만으론 부족, 범위와 추측 금지를 같이
+> - 자료와 지시는 구역을 나눈다
+> - 한 번에 한 가지만 바꿔서 비교
+> - AI는 제안, 실행은 앱이, 바꾸는 작업은 사람 승인
+
 ## 한눈에 보는 용어
 
 **프롬프트** : AI에게 주는 지시문
@@ -24,6 +31,20 @@
 
 <mark>**역할 · 맥락 · 할 일 · 형식**</mark>. 항상 넷 다 필요한 건 아니다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    R("🎭 역할"):::pc --> P("📝 프롬프트"):::fw
+    C("📚 맥락"):::srv --> P
+    T("🎯 할 일"):::srv --> P
+    F("📐 형식"):::net --> P
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 처음엔 "너는 보안 전문가야"처럼 역할만 주면 정확해지는 줄 알았다. 실제로는 <mark>**범위, 추측하지 말 것, 정보가 부족하면 어떻게 할지를 같이 써줘야 정확해진다**</mark>.
 
 <details>
@@ -41,6 +62,19 @@ Zero-shot(0개), One-shot(1개), Few-shot(2~5개). 좋은 예시는 관련 있�
 
 요즘 CoT는 "길게 생각해봐"가 아니라 목표·조건·성공 기준을 주고, 근거와 검산으로 확인하는 방식이다. 풀이가 길다고 정답은 아니다. <mark>**계산은 AI가 직접 하지 말고 코드로 실행하게 한다**</mark>.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    T("🧠 생각"):::pc --> A("🔧 도구 사용"):::srv --> O("👀 결과 확인"):::net
+    O --> T
+    A -.->|"바꾸는 작업이면"| H("🙋 사람 승인"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 ReAct는 도구를 쓰면서 단계적으로 진행하는데, <mark>**무언가를 바꾸는 작업(삭제, 전송)은 사람 승인을 받게**</mark> 한다.
 
 ## 4. 개발에 쓸 때
@@ -48,6 +82,17 @@ ReAct는 도구를 쓰면서 단계적으로 진행하는데, <mark>**무언가�
 - 체이닝은 단계별로 검사할 수 있고 실패한 단계부터 다시 하면 된다. 대신 앞 단계 오류가 뒤로 퍼진다
 - 함수 호출: <mark>**AI는 제안만 하고, 실제 실행은 앱이 검사한 뒤에**</mark> 한다
 - JSON 결과 검사 순서: 문법 → 스키마 → 의미 → 업무 규칙
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    M("🤖 모델<br/>이 함수 실행 제안"):::pc --> APP("🧩 앱<br/>값 검사"):::fw --> X("⚙️ 실제 실행"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — 비어 있음도 종류가 있다</summary>
