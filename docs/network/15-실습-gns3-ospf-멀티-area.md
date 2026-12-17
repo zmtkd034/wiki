@@ -9,6 +9,26 @@
 - R3가 두 Area에 걸친 **ABR**
 - 주소 규칙: 끝자리 = 라우터 번호, 루프백은 번호 네 번 (R3 → 3.3.3.3)
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    subgraph A0["⭐ Area 0"]
+        direction LR
+        R1("🔀 R1"):::fw --- R2("🔀 R2"):::fw --- R3("🔀 R3 · ABR"):::srv
+    end
+    subgraph A100["Area 100"]
+        SW("🔌 스위치"):::bad --- R4("🔀 R4"):::pc
+        SW --- R5("🔀 R5"):::pc
+        SW --- R6("🔀 R6"):::pc
+    end
+    R3 --- SW
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 ## 순서
 
 인터페이스 IP 넣고 켜기(no shutdown) → 모든 라우터에 루프백 만들기 → OSPF 설정 → 이웃 확인 → 경로 확인 → ping
