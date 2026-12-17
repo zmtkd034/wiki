@@ -2,6 +2,15 @@
 
 > 흩어진 로그를 한 곳에 모아서(ELK), 공격을 찾고(KQL, 탐지 규칙), 평소와 다른 걸 찾고(ML), AI로 분석을 돕는 과목이다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - 경보는 공격 확정이 아니다
+> - 시간 동기화(NTP) 필수
+> - 필드 이름은 ECS로 맞추고, 파싱 실패는 따로 보관
+> - 탐지 규칙 = 조건 + 기준값 + 예외 + 대응
+> - ML 결과는 Detector 기준에서만 의미
+> - AI는 초안, 판단은 사람
+
 | 부분 | 한 줄 |
 |---|---|
 | 1. 로그와 ELK | 경보가 울렸다고 공격이 확정된 건 아니다 |
@@ -36,9 +45,31 @@
 
 로그 → 이벤트 → 경보 → 인시던트로 갈수록 확인이 쌓인다. <mark>**경보가 울렸다고 공격이 확정된 건 아니다.**</mark> 관리 작업, 점검, 사용자가 비밀번호를 여러 번 틀린 것도 경보가 된다. 원본 로그를 보고 판단한다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("📜 로그"):::pc --> B("📌 이벤트"):::srv --> C("🚨 경보"):::fw --> D("🔥 인시던트"):::bad
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 ### 로그를 모을 때 챙길 것
 
 중앙에 모은다고 자동으로 해결되지 않는다. 무엇을 모을지, 얼마나 보관할지, 누가 볼 수 있는지, 그리고 <mark>**모든 장비의 시간을 NTP로 맞추는 것**</mark>이 중요하다. 시간이 다르면 여러 로그를 순서대로 이어 볼 수 없다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    S("🖥️ 서버 로그"):::pc --> FB("📤 Filebeat"):::srv --> LS("🔧 Logstash<br/>가공"):::srv --> ES("🗄️ Elasticsearch<br/>저장·검색"):::fw --> KB("📊 Kibana<br/>화면"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — 로그가 안 들어올 때 보는 순서</summary>
@@ -67,6 +98,19 @@
 
 리눅스는 출발지 IP를 "rhost", 방화벽은 "src", 웹서버는 "client_ip"라고 쓴다. 이대로면 "이 IP가 한 일 전부"를 한 번에 검색할 수 없다. 전부 `source.ip`로 맞추면 한 번에 찾을 수 있다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    L1("🐧 리눅스 · rhost"):::pc --> E("🏷️ source.ip"):::net
+    L2("🛡️ 방화벽 · src"):::pc --> E
+    L3("🌐 웹서버 · client_ip"):::pc --> E
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 <details>
 <summary>📝 보충 설명 — ECS 적용할 때 주의</summary>
 
@@ -78,6 +122,19 @@
 ### 파싱에 실패한 건 버리지 않는다
 
 <mark>**파싱 실패 이벤트를 지우지 않고 별도 인덱스에 보관**</mark>한다. 나중에 패턴을 고쳐서 다시 처리할 수 있고, 공격자가 일부러 이상한 형식으로 로그를 남겨 탐지를 피하는 것도 잡을 수 있다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    R(["📜 원본 로그"]):::pc --> P{"🔧 파싱 성공?"}:::srv
+    P -->|"성공"| I("🗄️ security 인덱스"):::net
+    P -->|"실패"| DL("📥 deadletter 인덱스<br/>나중에 재처리"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 ---
 
@@ -126,6 +183,19 @@
 
 <mark>**Detector가 무엇을 이상으로 볼지 정한다.**</mark> low_count(갑자기 줄어든 것)로 만든 Job에서 "이상 없음"이 나와도, 갑자기 늘어난 건 안 봤으니 급증이 없었다는 뜻은 아니다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    J("🤖 ML Job"):::srv --> D1("📉 low_count<br/>갑자기 줄어든 것만"):::pc
+    J --> D2("📈 high_count<br/>갑자기 늘어난 것만"):::fw
+    J --> D3("🦄 rare<br/>드문 값"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 <details>
 <summary>📝 보충 설명 — 결과 해석할 때</summary>
 
@@ -148,6 +218,17 @@
 ### ELK와 AI의 역할
 
 ELK는 로그를 모으고 찾고, AI는 요약하고 보고서 초안을 쓴다. <mark>**최종 판단은 분석가가 한다.**</mark>
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    E("🗄️ ELK<br/>모으고 찾기"):::srv --> AI("🤖 AI<br/>요약·초안"):::pc --> H("🙋 분석가<br/>최종 판단"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — AI 쓸 때 원칙</summary>
