@@ -25,6 +25,19 @@
 
 에이전트가 실제 공격 명령을 실행하는 도구라서 <mark>**허가받은 대상에만, 격리된 환경에서**</mark> 써야 한다. 자율 에이전트를 운영하려면 격리, 권한 최소화, 로그가 같이 필요하다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    P("🤖 PentAGI<br/>실제 공격 명령 실행"):::fw --> A("✅ 허가받은 대상만"):::net
+    P --> I("📦 격리된 환경"):::net
+    P --> L("📜 로그 남기기"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 그래서 실행하기 전에 먼저 이 도구의 코드를 정적 점검해보기로 했다 → [코드 점검 프로젝트](../../projects/2026-10-20-pentagi-코드-점검/README.md)
 
 <details>
