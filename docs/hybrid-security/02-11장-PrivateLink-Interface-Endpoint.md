@@ -2,6 +2,13 @@
 
 > 다른 VPC의 서비스를 쓸 때, 네트워크를 통째로 연결하지 않고 서비스 하나만 열어주는 방법을 배우는 장이다. ([1~10장 정리](01-하이브리드-경계보안-통합-이론-정리.md))
 
+> [!NOTE]
+> **한눈에 보기**
+> - PrivateLink는 서비스 하나만, 한 방향으로, IP가 겹쳐도 연결된다
+> - 제공자는 반드시 NLB
+> - NLB에는 클라이언트 IP, 웹 서버에는 NLB IP가 보인다
+> - Terraform plan은 서버 안쪽 문제를 못 잡는다
+
 ## 한눈에 보는 용어
 
 **PrivateLink** : 다른 VPC의 서비스 하나에만 사설로 접속하게 해주는 AWS 기능
@@ -21,6 +28,25 @@
 ## 1. Peering이나 TGW와 뭐가 다른가
 
 Peering이나 TGW는 두 건물 사이에 복도를 뚫는 것과 같다. 복도가 생기면 아무 방이나 오갈 수 있다. PrivateLink는 상대가 내 건물 1층에 창구 하나를 차려주는 것이다. 그 창구로만 요청할 수 있다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart TB
+    subgraph P1["🛣️ Peering·TGW = 복도"]
+        direction LR
+        A1("🏢 VPC A 전체"):::pc <--> B1("🏢 VPC B 전체"):::srv
+    end
+    subgraph P2["🪟 PrivateLink = 창구 하나"]
+        direction LR
+        A2("💻 소비자"):::pc --> E2("🔌 엔드포인트"):::fw --> S2("🖥️ 서비스 하나<br/>NLB"):::srv
+    end
+    P1 ~~~ P2
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 그래서 세 가지가 다르다.
 - 네트워크가 아니라 <mark>**서비스(NLB) 하나만 연결**</mark>된다
@@ -51,6 +77,17 @@ Peering이나 TGW는 두 건물 사이에 복도를 뚫는 것과 같다. 복도
 | 클라이언트 → 엔드포인트 | 클라이언트 IP | 클라이언트 |
 | 엔드포인트 → NLB | 클라이언트 IP | 소비자 VPC 대역 |
 | NLB → 웹 서버 | NLB IP | NLB 보안 그룹 |
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("💻 클라이언트<br/>10.1.0.5"):::pc --> E("🔌 엔드포인트"):::fw --> N("⚖️ NLB<br/>보이는 출발지 10.1.0.5"):::srv --> W("🖥️ 웹 서버<br/>보이는 출발지 NLB IP"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 처음엔 NLB에 엔드포인트 IP가 보일 줄 알았는데, <mark>**NLB에는 원래 클라이언트 IP가 보이고, 웹 서버에는 항상 NLB IP가 보인다.**</mark>
 
@@ -88,6 +125,20 @@ Peering이나 TGW는 두 건물 사이에 복도를 뚫는 것과 같다. 복도
 2. 서버는 정상인데 접속이 안 되나 → 엔드포인트 보안 그룹 → NLB 보안 그룹
 3. 서버가 전부 unhealthy인가 → 웹 서버 보안 그룹, 서버 프로그램
 4. 이름이 안 풀리나 → Private Hosted Zone이 VPC에 연결됐는지
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A{"pending<br/>Acceptance?"}:::srv -->|"예"| A1("✅ 제공자 수락"):::net
+    A -->|"아니오"| B{"서버 healthy?"}:::srv
+    B -->|"예"| B1("🧱 엔드포인트 SG → NLB SG"):::fw
+    B -->|"아니오"| B2("🖥️ 서버 SG·프로그램"):::bad
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 ## 정리
 
