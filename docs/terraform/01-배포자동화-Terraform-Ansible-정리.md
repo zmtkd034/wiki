@@ -46,12 +46,12 @@
 콘솔에서 클릭으로 만들면 똑같이 다시 만들기 어렵고, 누가 뭘 바꿨는지 기록이 없다. 코드로 만들면 Git에 기록이 남고, 같은 환경을 몇 번이든 만들 수 있고, 적용 전에 plan으로 검토할 수 있다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("✏️ 코드<br/>원하는 상태"):::pc --> P{"🧮 Terraform<br/>셋을 비교"}:::fw
-    S("📋 State<br/>내가 만든 것"):::srv --> P
-    R("☁️ 실제 AWS"):::net --> P
-    P --> PL("📝 Plan<br/>만들기·바꾸기·지우기"):::srv
+    A("✏️<br/>코드<br/>원하는 상태"):::pc --> P{"🧮<br/>Terraform<br/>셋을 비교"}:::fw
+    S("📋<br/>State<br/>내가 만든 것"):::srv --> P
+    R("☁️<br/>실제 AWS"):::net --> P
+    P --> PL("📝<br/>Plan<br/>만들기·바꾸기·지우기"):::srv
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -60,9 +60,9 @@ flowchart LR
 ```
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🧰 init"):::pc --> B("🧹 fmt·validate"):::srv --> C("🔍 plan"):::srv --> D("🚀 apply"):::fw --> E("🗑️ destroy"):::bad
+    A("🧰<br/>init"):::pc --> B("🧹<br/>fmt·validate"):::srv --> C("🔍<br/>plan"):::srv --> D("🚀<br/>apply"):::fw --> E("🗑️<br/>destroy"):::bad
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -128,9 +128,9 @@ Terraform은 <mark>**코드(원하는 상태) + State(내가 만든 것) + 실�
 resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는 이미 있는 걸 조회만 하고 지우지 않는다. 예를 들어 최신 Ubuntu AMI ID는 매번 바뀌니까 data로 조회해서 resource에 넣는다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    D("🔍 data<br/>최신 Ubuntu AMI 조회"):::srv -->|"AMI ID 전달"| R("🏗️ resource<br/>EC2 생성"):::fw
+    D("🔍<br/>data<br/>최신 Ubuntu AMI 조회"):::srv -->|"AMI ID 전달"| R("🏗️<br/>resource<br/>EC2 생성"):::fw
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -161,9 +161,9 @@ flowchart LR
 - locals: 이름 규칙, 공통 태그처럼 여러 번 쓰는 값
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    V("📥 variable<br/>밖에서 입력"):::pc --> M("⚙️ Terraform 코드<br/>locals = 공통값"):::srv --> O("📤 output<br/>결과 보여주기"):::net
+    V("📥<br/>variable<br/>밖에서 입력"):::pc --> M("⚙️<br/>Terraform 코드<br/>locals = 공통값"):::srv --> O("📤<br/>output<br/>결과 보여주기"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -192,11 +192,11 @@ flowchart LR
 <mark>**공인 IP 할당 + IGW가 VPC에 연결 + 그 서브넷 라우팅 테이블에 0.0.0.0/0 → IGW**</mark>. 셋 중 하나만 빠져도 인터넷이 안 된다. <mark>**실습에서 라우팅 테이블을 만들기만 하고 서브넷에 연결(association)을 안 해서 막혔다**</mark>.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🌐 공인 IP 할당"):::pc --> P("✅ 퍼블릭 서브넷"):::net
-    B("🚪 IGW 연결"):::srv --> P
-    C("🗺️ 0.0.0.0/0 → IGW<br/>+ 서브넷에 연결"):::fw --> P
+    A("🌐<br/>공인 IP 할당"):::pc --> P("✅<br/>퍼블릭 서브넷"):::net
+    B("🚪<br/>IGW 연결"):::srv --> P
+    C("🗺️<br/>0.0.0.0/0 → IGW<br/>+ 서브넷에 연결"):::fw --> P
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -209,7 +209,7 @@ flowchart LR
 `subnet_id = aws_subnet.public.id`처럼 참조하면 Terraform이 알아서 서브넷을 먼저 만든다. 참조로 안 드러나는 순서만 depends_on으로 지정한다. 남발하면 병렬로 못 만들어서 느려진다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
     V("aws_vpc"):::pc --> S("aws_subnet<br/>vpc_id 참조"):::srv --> I("aws_instance<br/>subnet_id 참조"):::fw
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
@@ -238,7 +238,7 @@ flowchart LR
 count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 지워지고 다시 만들어질 수 있다. <mark>**이름 있는 묶음은 for_each가 안전하다.**</mark>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart TB
     subgraph CNT["count · 번호로"]
         direction LR
@@ -280,9 +280,9 @@ flowchart TB
 Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output으로 결과를 돌려줌 → Root가 `module.이름.출력`으로 받음. <mark>**모듈을 추가하거나 바꾸면 init을 다시 해야 한다**</mark>.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    R("📁 Root"):::pc -->|"변수"| M("📦 Child 모듈<br/>자원 생성"):::srv -->|"output"| R2("📁 Root<br/>module.이름.출력"):::net
+    R("📁<br/>Root"):::pc -->|"변수"| M("📦<br/>Child 모듈<br/>자원 생성"):::srv -->|"output"| R2("📁<br/>Root<br/>module.이름.출력"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -309,10 +309,10 @@ flowchart LR
 내 PC에 State가 있으면 팀원이 못 쓰고, PC가 고장 나면 사라지고, 둘이 동시에 apply하면 꼬인다. 그래서 <mark>**S3 같은 원격 Backend + 잠금**</mark>을 쓴다. <mark>**State에는 비밀값이 평문으로 들어갈 수 있어서 Git에 올리면 안 된다**</mark>.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    T1("👩‍💻 팀원 A<br/>apply 중"):::pc --> S3("🪣 S3 원격 State<br/>🔒 잠금"):::fw
-    T2("👨‍💻 팀원 B"):::pc -.->|"잠겨 있으면 대기"| S3
+    T1("👩‍💻<br/>팀원 A<br/>apply 중"):::pc --> S3("🪣<br/>S3 원격 State<br/>🔒 잠금"):::fw
+    T2("👨‍💻<br/>팀원 B"):::pc -.->|"잠겨 있으면 대기"| S3
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -354,13 +354,13 @@ flowchart LR
 서버 10대에 nginx를 깔고 설정 파일을 넣는 걸 손으로 하면 실수가 생긴다. Ansible은 SSH로 접속해서 Playbook에 적힌 대로 한다. 이미 설치돼 있으면 건너뛴다(멱등성).
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    P("📄 Playbook"):::srv --> A("⚙️ Ansible"):::fw
-    I("📋 Inventory"):::srv --> A
-    A -->|"SSH"| S1("🖥️ 서버 1"):::pc
-    A -->|"SSH"| S2("🖥️ 서버 2"):::pc
-    A -->|"SSH"| S3("🖥️ 서버 3"):::pc
+    P("📄<br/>Playbook"):::srv --> A("⚙️<br/>Ansible"):::fw
+    I("📋<br/>Inventory"):::srv --> A
+    A -->|"SSH"| S1("🖥️<br/>서버 1"):::pc
+    A -->|"SSH"| S2("🖥️<br/>서버 2"):::pc
+    A -->|"SSH"| S3("🖥️<br/>서버 3"):::pc
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -384,11 +384,11 @@ flowchart LR
 copy는 파일을 그대로 복사하고, template은 변수를 채워서(Jinja2) 서버마다 다른 파일을 만든다. <mark>**설정 파일이 바뀌었을 때만 서비스를 재시작하려면 Handler를 쓴다**</mark>. 매번 재시작하면 서비스가 불필요하게 끊긴다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    T("📝 template 적용"):::srv --> Q{"changed?"}:::fw
-    Q -->|"예"| H("🔁 Handler<br/>서비스 재시작"):::net
-    Q -->|"아니오"| N("😴 재시작 안 함"):::bad
+    T("📝<br/>template 적용"):::srv --> Q{"changed?"}:::fw
+    Q -->|"예"| H("🔁<br/>Handler<br/>서비스 재시작"):::net
+    Q -->|"아니오"| N("😴<br/>재시작 안 함"):::bad
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -403,9 +403,9 @@ flowchart LR
 <mark>**Terraform은 서버를 만들고, Ansible은 서버 안을 설정한다.**</mark> Terraform의 output(서버 IP)으로 Ansible inventory를 만들어서 이어준다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    TF("🏗️ Terraform<br/>서버 만들기"):::fw -->|"output · 서버 IP"| INV("📋 Ansible inventory"):::srv --> AN("⚙️ Ansible<br/>서버 안 설정"):::net
+    TF("🏗️<br/>Terraform<br/>서버 만들기"):::fw -->|"output · 서버 IP"| INV("📋<br/>Ansible inventory"):::srv --> AN("⚙️<br/>Ansible<br/>서버 안 설정"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
