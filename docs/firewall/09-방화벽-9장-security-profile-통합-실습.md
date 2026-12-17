@@ -2,6 +2,13 @@
 
 > 허용한 통신 안에 악성코드나 공격이 섞여 있는지 검사하는 장이다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - 정책 = 통과 여부, 프로파일 = 내용 검사, 프로파일은 Allow 규칙에만
+> - 테스트는 EICAR
+> - AWS 기본 DNS는 방화벽을 안 거친다
+> - 취약점 방어는 alert 먼저, 그 다음 차단
+
 ## 한눈에 보는 용어
 
 **Security Profile** : 허용된 세션의 내용을 검사하는 설정 묶음
@@ -25,6 +32,21 @@
 ## 1. 정책과 프로파일은 하는 일이 다르다
 
 보안 정책은 "통과시킬지"를 정하고, Security Profile은 "통과한 것 안에 나쁜 게 있는지"를 본다. 그래서 <mark>**프로파일은 허용(Allow) 규칙에만 붙일 수 있다.**</mark> 이미 막힌 통신은 볼 필요가 없으니까.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A(["📦 트래픽"]):::pc --> P{"🛡️ 보안 정책"}:::fw
+    P -->|"차단"| TL("📝 Traffic Log"):::bad
+    P -->|"허용"| PR("🔍 Security Profile<br/>URL·백신·스파이웨어·취약점"):::srv
+    PR -->|"탐지"| TH("🚨 Threat Log"):::bad
+    PR -->|"깨끗"| OK(["✅ 통과"]):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 로그도 따로다. <mark>**정책에서 막힌 건 Traffic Log에, 프로파일에서 탐지한 건 Threat Log에 남는다**</mark>.
 

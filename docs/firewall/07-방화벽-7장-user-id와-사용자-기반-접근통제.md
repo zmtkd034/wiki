@@ -2,6 +2,13 @@
 
 > IP 주소 대신 "누가" 쓰는지로 규칙을 만드는 장이다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - IP는 사람이 아니다
+> - User-ID는 인증이 아니라 이미 인증된 결과를 가져오는 것
+> - 사용자 Zone에만 켠다
+> - 앞에서 NAT하면 구분 불가
+
 ## 한눈에 보는 용어
 
 **User-ID** : 어떤 IP를 지금 누가 쓰고 있는지 연결해서 알아내는 기능
@@ -23,6 +30,17 @@
 ## 2. User-ID는 인증이 아니다
 
 처음엔 User-ID가 방화벽에서 로그인시키는 기능인 줄 알았다. 실제로는 **이미 다른 곳(AD 로그인, VPN, 웹 포털 등)에서 로그인한 결과를 가져와서** <mark>**IP와 사람을 연결하는 기능**</mark>이다. 방화벽이 직접 비밀번호를 확인하는 게 아니다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("🔑 AD·VPN 로그인<br/>인증은 여기서"):::pc --> B("📋 IP ↔ 사용자 매핑"):::srv --> C("🛡️ 방화벽 User-ID"):::fw --> D("👥 LDAP 그룹 확인"):::srv --> E("📝 정책·로그에 이름"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 흐름: 출발지 IP를 본다 → 그 IP를 쓰는 사용자를 찾는다 → LDAP으로 그 사람 그룹을 찾는다 → 정책과 로그에 이름이 나온다
 
