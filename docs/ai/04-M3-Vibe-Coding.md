@@ -32,9 +32,9 @@
 바이브 코딩이라도 <mark>**목표, 범위, 권한, 승인, 책임은 사람이 정한다.**</mark> AI는 초안, 설명, 반복 작업을 맡는다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    H("🙋 사람<br/>목표·범위·승인"):::fw --> AI("🤖 AI<br/>초안·설명·반복"):::pc --> R("🔍 사람 검토<br/>diff·테스트"):::fw
+    H("🙋<br/>사람<br/>목표·범위·승인"):::fw --> AI("🤖<br/>AI<br/>초안·설명·반복"):::pc --> R("🔍<br/>사람 검토<br/>diff·테스트"):::fw
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -52,10 +52,10 @@ flowchart LR
 대화창에서 정한 건 금방 잊힌다. <mark>**결정은 대화가 아니라 문서(PRD)에 남긴다.**</mark> 목표, 범위와 범위 밖, 사용자 이야기, 인수 조건을 적는다. 중간에 범위 밖 요청이 나오면 바로 만들지 말고 나중에 할 목록(backlog)으로 보낸다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    IDEA("💡 아이디어"):::pc --> PRD("📄 PRD<br/>목표·범위·인수 조건"):::srv --> DEV("👩‍💻 개발"):::fw
-    NEW("➕ 범위 밖 요청"):::bad -.-> BL("📋 backlog"):::srv
+    IDEA("💡<br/>아이디어"):::pc --> PRD("📄<br/>PRD<br/>목표·범위·인수 조건"):::srv --> DEV("👩‍💻<br/>개발"):::fw
+    NEW("➕<br/>범위 밖 요청"):::bad -.-> BL("📋<br/>backlog"):::srv
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -93,9 +93,9 @@ flowchart LR
 CI(자동 테스트), 환경 변수, HTTPS, 백업과 복구, 헬스체크, 롤백 방법. 그리고 최종 판단은 사람이 한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🤖 CI"):::pc --> B("🔐 환경 변수"):::srv --> C("🔒 HTTPS"):::srv --> D("💾 백업·복구"):::srv --> E("💓 헬스체크"):::srv --> F("↩️ 롤백"):::fw --> G("🙋 사람 판단"):::net
+    A("🤖<br/>CI"):::pc --> B("🔐<br/>환경 변수"):::srv --> C("🔒<br/>HTTPS"):::srv --> D("💾<br/>백업·복구"):::srv --> E("💓<br/>헬스체크"):::srv --> F("↩️<br/>롤백"):::fw --> G("🙋<br/>사람 판단"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

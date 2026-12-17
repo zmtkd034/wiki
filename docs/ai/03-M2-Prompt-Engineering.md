@@ -32,12 +32,12 @@
 <mark>**역할 · 맥락 · 할 일 · 형식**</mark>. 항상 넷 다 필요한 건 아니다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    R("🎭 역할"):::pc --> P("📝 프롬프트"):::fw
-    C("📚 맥락"):::srv --> P
-    T("🎯 할 일"):::srv --> P
-    F("📐 형식"):::net --> P
+    R("🎭<br/>역할"):::pc --> P("📝<br/>프롬프트"):::fw
+    C("📚<br/>맥락"):::srv --> P
+    T("🎯<br/>할 일"):::srv --> P
+    F("📐<br/>형식"):::net --> P
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -63,11 +63,11 @@ Zero-shot(0개), One-shot(1개), Few-shot(2~5개). 좋은 예시는 관련 있�
 요즘 CoT는 "길게 생각해봐"가 아니라 목표·조건·성공 기준을 주고, 근거와 검산으로 확인하는 방식이다. 풀이가 길다고 정답은 아니다. <mark>**계산은 AI가 직접 하지 말고 코드로 실행하게 한다**</mark>.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    T("🧠 생각"):::pc --> A("🔧 도구 사용"):::srv --> O("👀 결과 확인"):::net
+    T("🧠<br/>생각"):::pc --> A("🔧<br/>도구 사용"):::srv --> O("👀<br/>결과 확인"):::net
     O --> T
-    A -.->|"바꾸는 작업이면"| H("🙋 사람 승인"):::fw
+    A -.->|"바꾸는 작업이면"| H("🙋<br/>사람 승인"):::fw
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -84,9 +84,9 @@ ReAct는 도구를 쓰면서 단계적으로 진행하는데, <mark>**무언가�
 - JSON 결과 검사 순서: 문법 → 스키마 → 의미 → 업무 규칙
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    M("🤖 모델<br/>이 함수 실행 제안"):::pc --> APP("🧩 앱<br/>값 검사"):::fw --> X("⚙️ 실제 실행"):::net
+    M("🤖<br/>모델<br/>이 함수 실행 제안"):::pc --> APP("🧩<br/>앱<br/>값 검사"):::fw --> X("⚙️<br/>실제 실행"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
