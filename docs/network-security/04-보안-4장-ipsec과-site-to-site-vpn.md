@@ -2,6 +2,13 @@
 
 > 본사와 지사(또는 회사와 AWS)를 인터넷 위의 암호화 터널로 연결하는 방법이다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - IKE(협상) → SA(약속) → ESP(암호화)
+> - 방화벽: UDP 500, UDP 4500, 프로토콜 50
+> - Traffic Selector는 거울 대칭
+> - IP Forwarding, NAT 예외 확인
+
 ## 한눈에 보는 용어
 
 **VPN** : 공용 인터넷 위에 암호화된 사설 통로를 만드는 것
@@ -26,6 +33,17 @@
 2. 합의 결과로 **SA**가 생긴다
 3. **ESP**로 실제 패킷을 암호화해서 보낸다
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("🤝 IKE<br/>인증·키 협상<br/>UDP 500"):::srv --> B("📜 SA<br/>암호화 약속"):::pc --> C("🔒 ESP<br/>데이터 암호화<br/>프로토콜 50"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 Site-to-Site는 원래 패킷을 통째로 감싸는 Tunnel 모드를 쓴다. 헤더가 늘어나서 MTU 문제가 생길 수 있다.
 
 <details>
@@ -42,6 +60,17 @@ Site-to-Site는 원래 패킷을 통째로 감싸는 Tunnel 모드를 쓴다. �
 ## 2. 양쪽 설정이 거울처럼 맞아야 한다
 
 어떤 대역끼리 터널로 보낼지(Traffic Selector)는 양쪽이 거울처럼 대칭이어야 한다. A는 "내 10.1.0.0 ↔ 상대 10.2.0.0", B는 "내 10.2.0.0 ↔ 상대 10.1.0.0". 안 맞으면 협상이 실패한다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("🛡️ 게이트웨이 A<br/>내 10.1.0.0 ↔ 상대 10.2.0.0"):::fw --- T(("🔒 터널")):::net --- B("🛡️ 게이트웨이 B<br/>내 10.2.0.0 ↔ 상대 10.1.0.0"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 ## 3. 터널이 올라와도 통신이 안 되는 이유
 

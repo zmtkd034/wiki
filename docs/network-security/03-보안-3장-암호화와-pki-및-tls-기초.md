@@ -2,6 +2,13 @@
 
 > HTTPS 자물쇠가 실제로 어떻게 동작하는지 이해하는 장이다.
 
+> [!NOTE]
+> **한눈에 보기**
+> - 인코딩은 보안이 아니다
+> - 키 교환은 비대칭, 데이터는 대칭
+> - 인증서 = 공개키 + 신원 + CA 서명, 개인키는 없다
+> - 개인키는 600 권한, 커밋 금지, 유출 시 폐기
+
 ## 한눈에 보는 용어
 
 **인코딩** : 형식만 바꾸는 것 (Base64). 누구나 되돌릴 수 있어서 보안이 아님
@@ -39,6 +46,17 @@
 
 대칭키는 빠르지만 상대에게 키를 안전하게 전달하기 어렵다. 비대칭키는 공개키를 그냥 공개해도 되지만 느리다. 그래서 TLS는 <mark>**비대칭키로 안전하게 키를 만들고, 실제 데이터는 대칭키로 암호화**</mark>한다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("🔑 비대칭키<br/>안전하게 키 만들기"):::fw --> B("🗝️ 같은 대칭키 생성"):::srv --> C("📦 대칭키로 데이터 암호화<br/>빠름"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 <details>
 <summary>📝 보충 설명 — HMAC과 전자서명 차이</summary>
 
@@ -51,6 +69,17 @@
 ## 3. 인증서와 신뢰 체인
 
 인증서는 "이 공개키는 이 도메인 거다"라고 인증기관이 서명해준 신분증이다. 인증서에는 개인키가 없다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    S("📜 서버 인증서<br/>example.com"):::pc -->|"서명 확인"| I("📜 중간 인증서"):::srv -->|"서명 확인"| R("🏛️ 루트 인증서<br/>내 PC에 원래 있음"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 브라우저는 서버 인증서 → 중간 인증서 → 루트 인증서 순서로 서명을 따라 올라가서, 루트가 내 컴퓨터에 원래 들어 있는 믿을 만한 인증서면 통과시킨다. <mark>**서버가 중간 인증서를 안 보내주는 게 흔한 오류다**</mark>.
 
@@ -68,6 +97,19 @@
 1. 클라이언트: "이 사이트(SNI) 접속할게요, 내 키 조각은 이거예요"
 2. 서버: 자기 키 조각 + 인증서 + 서명
 3. 서로 키 조각으로 같은 대칭키를 만들고, 그 뒤는 암호화 통신
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
+sequenceDiagram
+    autonumber
+    participant C as 💻 브라우저
+    participant S as 🖥️ 서버
+    C->>S: ClientHello (SNI + 내 키 조각)
+    S->>C: ServerHello (서버 키 조각) + 인증서 + 서명
+    Note over C,S: 둘 다 같은 대칭키를 계산
+    C->>S: 🔒 암호화된 요청
+    S-->>C: 🔒 암호화된 응답
+```
 
 TLS 1.3은 접속마다 새 키를 만들어서, 나중에 서버 개인키가 털려도 예전 통신은 못 푼다(Forward Secrecy).
 

@@ -2,6 +2,13 @@
 
 > 사설 주소를 인터넷 주소로 바꾸는 NAT를 Cisco 라우터로 해보는 장이다. (방화벽 5장에서 Palo Alto로 다시 함)
 
+> [!NOTE]
+> **한눈에 보기**
+> - PAT = 여러 PC가 공인 IP 하나 공유, 포트로 구분
+> - NAT는 방화벽이 아니다
+> - NAT ACL의 permit = 변환 대상
+> - 확인은 Translation Table + 카운터 + 양쪽 캡처
+
 ## 한눈에 보는 용어
 
 **사설 IP** : 내부에서만 쓰는 주소. 10.x, 172.16~31.x, 192.168.x
@@ -21,6 +28,21 @@
 ## 1. NAT는 어떻게 동작하나
 
 내부 PC(192.168.1.10)가 인터넷에 요청하면, 라우터가 출발지를 자기 공인 IP로 바꾸고 그 기록을 Translation Table에 적는다. 응답이 오면 표를 보고 원래 PC 주소로 되돌려준다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
+sequenceDiagram
+    autonumber
+    participant P as 💻 PC
+    participant R as 🔄 라우터
+    participant S as 🌐 웹서버
+    P->>R: 출발지 192.168.1.10:5000
+    Note over R: 공인 IP로 바꾸고<br/>Translation Table에 기록
+    R->>S: 출발지 203.0.113.1:5000
+    S-->>R: 목적지 203.0.113.1:5000
+    Note over R: 표를 보고 원래 주소로
+    R-->>P: 목적지 192.168.1.10:5000
+```
 
 <mark>**Inside, Outside 지정을 빼먹으면 변환이 안 된다**</mark>.
 
