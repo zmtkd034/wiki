@@ -3,6 +3,15 @@
 > Terraform으로 서버와 네트워크를 만들고(프로비저닝), Ansible로 서버 안을 설정한다(구성 관리). 이 두 가지를 이어서 배포를 자동화하는 과목이다.
 > 함께 보기: [하이브리드 경계보안 9~10장 (State, 모듈, CI/CD)](../hybrid-security/01-하이브리드-경계보안-통합-이론-정리.md)
 
+> [!NOTE]
+> **한눈에 보기**
+> - Terraform은 코드 + State + 실제를 비교
+> - resource는 만들고 data는 읽기만
+> - 퍼블릭 서브넷 = 공인 IP + IGW + 경로
+> - 이름 있는 묶음은 for_each
+> - State는 원격 + 잠금, Git에 올리지 않기
+> - Terraform은 만들고 Ansible은 설정
+
 | 장 | 한 줄 |
 |---|---|
 | 1~2장 | Terraform은 코드 + State + 실제를 비교해서 바꿀 것을 계산 |
@@ -35,6 +44,31 @@
 ### 왜 코드로 만드나
 
 콘솔에서 클릭으로 만들면 똑같이 다시 만들기 어렵고, 누가 뭘 바꿨는지 기록이 없다. 코드로 만들면 Git에 기록이 남고, 같은 환경을 몇 번이든 만들 수 있고, 적용 전에 plan으로 검토할 수 있다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("✏️ 코드<br/>원하는 상태"):::pc --> P{"🧮 Terraform<br/>셋을 비교"}:::fw
+    S("📋 State<br/>내가 만든 것"):::srv --> P
+    R("☁️ 실제 AWS"):::net --> P
+    P --> PL("📝 Plan<br/>만들기·바꾸기·지우기"):::srv
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("🧰 init"):::pc --> B("🧹 fmt·validate"):::srv --> C("🔍 plan"):::srv --> D("🚀 apply"):::fw --> E("🗑️ destroy"):::bad
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 Terraform은 <mark>**코드(원하는 상태) + State(내가 만든 것) + 실제 AWS를 비교해서**</mark> 무엇을 만들고 바꾸고 지울지 계산한다.
 
@@ -93,6 +127,17 @@ Terraform은 <mark>**코드(원하는 상태) + State(내가 만든 것) + 실�
 
 resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는 이미 있는 걸 조회만 하고 지우지 않는다. 예를 들어 최신 Ubuntu AMI ID는 매번 바뀌니까 data로 조회해서 resource에 넣는다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    D("🔍 data<br/>최신 Ubuntu AMI 조회"):::srv -->|"AMI ID 전달"| R("🏗️ resource<br/>EC2 생성"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 참조할 때 data는 앞에 `data.`이 붙는다: `data.aws_ami.ubuntu.id`
 
 ---
@@ -115,6 +160,17 @@ resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는
 - output: 만들고 나서 알아야 하는 값 (서버 공인 IP)
 - locals: 이름 규칙, 공통 태그처럼 여러 번 쓰는 값
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    V("📥 variable<br/>밖에서 입력"):::pc --> M("⚙️ Terraform 코드<br/>locals = 공통값"):::srv --> O("📤 output<br/>결과 보여주기"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 값은 기본값, tfvars 파일, 환경 변수, 명령줄로 넣을 수 있고, 명령줄로 준 값이 우선한다. <mark>**비밀번호 같은 값은 sensitive로 표시하고 tfvars 파일을 Git에 올리지 않는다**</mark>.
 
 ---
@@ -135,9 +191,33 @@ resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는
 
 <mark>**공인 IP 할당 + IGW가 VPC에 연결 + 그 서브넷 라우팅 테이블에 0.0.0.0/0 → IGW**</mark>. 셋 중 하나만 빠져도 인터넷이 안 된다. <mark>**실습에서 라우팅 테이블을 만들기만 하고 서브넷에 연결(association)을 안 해서 막혔다**</mark>.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    A("🌐 공인 IP 할당"):::pc --> P("✅ 퍼블릭 서브넷"):::net
+    B("🚪 IGW 연결"):::srv --> P
+    C("🗺️ 0.0.0.0/0 → IGW<br/>+ 서브넷에 연결"):::fw --> P
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 ### 참조가 곧 순서
 
 `subnet_id = aws_subnet.public.id`처럼 참조하면 Terraform이 알아서 서브넷을 먼저 만든다. 참조로 안 드러나는 순서만 depends_on으로 지정한다. 남발하면 병렬로 못 만들어서 느려진다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    V("aws_vpc"):::pc --> S("aws_subnet<br/>vpc_id 참조"):::srv --> I("aws_instance<br/>subnet_id 참조"):::fw
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 ---
 
@@ -156,6 +236,25 @@ resource는 Terraform이 만들고, 바꾸고, destroy할 때 지운다. data는
 ### count와 for_each
 
 count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 지워지고 다시 만들어질 수 있다. <mark>**이름 있는 묶음은 for_each가 안전하다.**</mark>
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart TB
+    subgraph CNT["count · 번호로"]
+        direction LR
+        c0("[0] web"):::pc ~~~ c1("[1] app"):::pc ~~~ c2("[2] db"):::pc
+    end
+    subgraph FE["for_each · 이름으로"]
+        direction LR
+        f0("[web]"):::net ~~~ f1("[app]"):::net ~~~ f2("[db]"):::net
+    end
+    CNT ~~~ FE
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — 조건부 생성</summary>
@@ -180,6 +279,17 @@ count는 중간 항목을 빼면 뒤 번호가 당겨져서 멀쩡한 자원이 
 
 Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output으로 결과를 돌려줌 → Root가 `module.이름.출력`으로 받음. <mark>**모듈을 추가하거나 바꾸면 init을 다시 해야 한다**</mark>.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    R("📁 Root"):::pc -->|"변수"| M("📦 Child 모듈<br/>자원 생성"):::srv -->|"output"| R2("📁 Root<br/>module.이름.출력"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 ---
 
 ## 9장. State와 Backend
@@ -197,6 +307,18 @@ Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output
 ### State를 원격에 두는 이유
 
 내 PC에 State가 있으면 팀원이 못 쓰고, PC가 고장 나면 사라지고, 둘이 동시에 apply하면 꼬인다. 그래서 <mark>**S3 같은 원격 Backend + 잠금**</mark>을 쓴다. <mark>**State에는 비밀값이 평문으로 들어갈 수 있어서 Git에 올리면 안 된다**</mark>.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    T1("👩‍💻 팀원 A<br/>apply 중"):::pc --> S3("🪣 S3 원격 State<br/>🔒 잠금"):::fw
+    T2("👨‍💻 팀원 B"):::pc -.->|"잠겨 있으면 대기"| S3
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — state 명령과 Backend 옮기기</summary>
@@ -231,6 +353,21 @@ Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output
 
 서버 10대에 nginx를 깔고 설정 파일을 넣는 걸 손으로 하면 실수가 생긴다. Ansible은 SSH로 접속해서 Playbook에 적힌 대로 한다. 이미 설치돼 있으면 건너뛴다(멱등성).
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    P("📄 Playbook"):::srv --> A("⚙️ Ansible"):::fw
+    I("📋 Inventory"):::srv --> A
+    A -->|"SSH"| S1("🖥️ 서버 1"):::pc
+    A -->|"SSH"| S2("🖥️ 서버 2"):::pc
+    A -->|"SSH"| S3("🖥️ 서버 3"):::pc
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 <details>
 <summary>📝 보충 설명 — 실행 결과 읽기</summary>
 
@@ -246,11 +383,35 @@ Root가 변수를 넘김 → 모듈 안에서 자원 생성 → 모듈이 output
 
 copy는 파일을 그대로 복사하고, template은 변수를 채워서(Jinja2) 서버마다 다른 파일을 만든다. <mark>**설정 파일이 바뀌었을 때만 서비스를 재시작하려면 Handler를 쓴다**</mark>. 매번 재시작하면 서비스가 불필요하게 끊긴다.
 
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    T("📝 template 적용"):::srv --> Q{"changed?"}:::fw
+    Q -->|"예"| H("🔁 Handler<br/>서비스 재시작"):::net
+    Q -->|"아니오"| N("😴 재시작 안 함"):::bad
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
+
 ---
 
 ## 11장. Terraform + Ansible 연계
 
 <mark>**Terraform은 서버를 만들고, Ansible은 서버 안을 설정한다.**</mark> Terraform의 output(서버 IP)으로 Ansible inventory를 만들어서 이어준다.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+flowchart LR
+    TF("🏗️ Terraform<br/>서버 만들기"):::fw -->|"output · 서버 IP"| INV("📋 Ansible inventory"):::srv --> AN("⚙️ Ansible<br/>서버 안 설정"):::net
+    classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
+    classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
+    classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
+    classDef srv fill:#FFF4E6,stroke:#F4C38A,stroke-width:2px,color:#5B4636,rx:16,ry:16
+    classDef bad fill:#F4F4F4,stroke:#CFCFCF,stroke-width:2px,color:#777777
+```
 
 <details>
 <summary>📝 보충 설명 — Terraform provisioner로 다 하면 안 되나</summary>
