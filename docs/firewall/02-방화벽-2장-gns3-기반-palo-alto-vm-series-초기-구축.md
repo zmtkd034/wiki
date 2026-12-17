@@ -28,12 +28,12 @@
 내 Windows PC 안에 VMware가 있고, 그 안에 GNS3 VM이 있고, 또 그 안에 방화벽(PA-VM)이 돈다. 이렇게 여러 겹이라 방화벽이 안 켜지면 먼저 GNS3 VM이 잘 떠 있는지, VMware에서 중첩 가상화가 켜져 있는지부터 본다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    subgraph W["💻 내 Windows PC"]
-        subgraph V["📦 VMware"]
-            subgraph G["🧪 GNS3 VM"]
-                PA("🛡️ PA-VM 방화벽"):::fw
+    subgraph W["💻<br/>내 Windows PC"]
+        subgraph V["📦<br/>VMware"]
+            subgraph G["🧪<br/>GNS3 VM"]
+                PA("🛡️<br/>PA-VM 방화벽"):::fw
             end
         end
     end
@@ -51,13 +51,13 @@ flowchart LR
 PA-VM은 <mark>**첫 번째 네트워크 어댑터(Adapter 0)가 관리 포트**</mark>다. 그 다음부터 ethernet1/1(Untrust), 1/2(Trust), 1/3(DMZ) 순서로 연결했다. 순서가 꼬이면 엉뚱한 곳에 연결되니 꼭 확인한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    PA("🛡️ PA-VM"):::fw
-    PA --- M("⚙️ Adapter 0<br/>관리 포트"):::srv
-    PA --- U("🌐 ethernet1/1<br/>Untrust"):::net
-    PA --- T("💻 ethernet1/2<br/>Trust"):::pc
-    PA --- D("🖥️ ethernet1/3<br/>DMZ"):::srv
+    PA("🛡️<br/>PA-VM"):::fw
+    PA --- M("⚙️<br/>Adapter 0<br/>관리 포트"):::srv
+    PA --- U("🌐<br/>ethernet1/1<br/>Untrust"):::net
+    PA --- T("💻<br/>ethernet1/2<br/>Trust"):::pc
+    PA --- D("🖥️<br/>ethernet1/3<br/>DMZ"):::srv
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -87,9 +87,9 @@ flowchart LR
 켜졌다, 로그인 됐다, 웹 화면이 열린다, Commit이 됐다, 통신이 된다 — 이건 다 다른 단계다. 특히 <mark>**Commit이 성공했다고 통신이 되는 건 아니다.**</mark> 설정이 문법적으로 맞다는 뜻일 뿐이다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🔌 켜짐"):::pc --> B("🔑 로그인"):::pc --> C("🖥️ 웹 화면"):::srv --> D("🔘 Commit"):::srv --> E("📡 통신"):::net
+    A("🔌<br/>켜짐"):::pc --> B("🔑<br/>로그인"):::pc --> C("🖥️<br/>웹 화면"):::srv --> D("🔘<br/>Commit"):::srv --> E("📡<br/>통신"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

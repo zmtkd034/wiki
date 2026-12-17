@@ -30,7 +30,7 @@
 보안 정책은 새 연결의 첫 패킷이 올 때 검사한다. 한 번 허용되면 세션이 만들어지고, 그 뒤 패킷과 응답은 세션을 보고 통과한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
 sequenceDiagram
     autonumber
     participant P as 💻 PC
@@ -51,13 +51,13 @@ sequenceDiagram
 규칙은 위에서부터 보고 처음 맞는 것 하나로 끝난다. 그래서 <mark>**좁고 구체적인 허용 규칙을 넓은 차단 규칙보다 위에 둬야 한다**</mark>. 순서를 거꾸로 두면 허용 규칙까지 가지도 못한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart TB
-    A(["📦 패킷"]):::pc --> R1{"규칙 1 맞나?"}:::srv
+    A(["📦<br/>패킷"]):::pc --> R1{"규칙 1 맞나?"}:::srv
     R1 -->|"예"| D1(["결정 끝"]):::net
     R1 -->|"아니오"| R2{"규칙 2 맞나?"}:::srv
     R2 -->|"예"| D2(["결정 끝"]):::net
-    R2 -->|"아니오"| R3("🚫 deny-all<br/>로그 남기고 차단"):::fw
+    R2 -->|"아니오"| R3("🚫<br/>deny-all<br/>로그 남기고 차단"):::fw
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -94,9 +94,9 @@ Rulebase 맨 아래에는 기본 규칙 두 개가 숨어 있다. 같은 Zone은
 5. Hit Count가 올라갔는지 보기
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🧪 매칭 테스트"):::srv --> B("📡 실제 통신"):::pc --> C("📋 세션 테이블"):::srv --> D("📝 Traffic Log"):::fw --> E("🔢 Hit Count"):::net
+    A("🧪<br/>매칭 테스트"):::srv --> B("📡<br/>실제 통신"):::pc --> C("📋<br/>세션 테이블"):::srv --> D("📝<br/>Traffic Log"):::fw --> E("🔢<br/>Hit Count"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

@@ -34,7 +34,7 @@
 중요한 건 <mark>**연결 첫 패킷에는 앱 정보가 없다**</mark>는 점이다. 연결을 여는 첫 패킷(SYN)은 그냥 "연결하자"는 신호뿐이라서, 데이터가 몇 번 오가야 무슨 앱인지 알 수 있다. 방화벽은 앱이 확인되면 그 앱 기준으로 정책을 다시 검사한다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','actorBkg':'#E8F4FD','actorBorder':'#8EC5E8','actorTextColor':'#2F4858','actorLineColor':'#B8A9C9','signalColor':'#9A8FB0','signalTextColor':'#9C88C2','noteBkgColor':'#FFF4E6','noteBorderColor':'#F4C38A','noteTextColor':'#5B4636','sequenceNumberColor':'#FFFFFF'},'sequence':{'mirrorActors':false,'actorMargin':70}}}%%
 sequenceDiagram
     autonumber
     participant P as 💻 PC
@@ -73,9 +73,9 @@ sequenceDiagram
 <mark>**새 App-ID 규칙을 기존 포트 규칙보다 위에 넣고, 잘 되는지 확인한 뒤 기존 규칙을 끈다.**</mark> 한 번에 다 바꾸면 업무가 멈출 수 있다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("👀 어떤 앱이 있나 보기"):::pc --> B("➕ App-ID 규칙을 위에"):::srv --> C("✅ 잘 되나 확인"):::net --> D("🔕 기존 포트 규칙 끄기"):::bad
+    A("👀<br/>어떤 앱이 있나 보기"):::pc --> B("➕<br/>App-ID 규칙을 위에"):::srv --> C("✅<br/>잘 되나 확인"):::net --> D("🔕<br/>기존 포트 규칙 끄기"):::bad
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

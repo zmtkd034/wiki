@@ -34,13 +34,13 @@
 보안 정책은 "통과시킬지"를 정하고, Security Profile은 "통과한 것 안에 나쁜 게 있는지"를 본다. 그래서 <mark>**프로파일은 허용(Allow) 규칙에만 붙일 수 있다.**</mark> 이미 막힌 통신은 볼 필요가 없으니까.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A(["📦 트래픽"]):::pc --> P{"🛡️ 보안 정책"}:::fw
-    P -->|"차단"| TL("📝 Traffic Log"):::bad
-    P -->|"허용"| PR("🔍 Security Profile<br/>URL·백신·스파이웨어·취약점"):::srv
-    PR -->|"탐지"| TH("🚨 Threat Log"):::bad
-    PR -->|"깨끗"| OK(["✅ 통과"]):::net
+    A(["📦<br/>트래픽"]):::pc --> P{"🛡️<br/>보안 정책"}:::fw
+    P -->|"차단"| TL("📝<br/>Traffic Log"):::bad
+    P -->|"허용"| PR("🔍<br/>Security Profile<br/>URL·백신·스파이웨어·취약점"):::srv
+    PR -->|"탐지"| TH("🚨<br/>Threat Log"):::bad
+    PR -->|"깨끗"| OK(["✅<br/>통과"]):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

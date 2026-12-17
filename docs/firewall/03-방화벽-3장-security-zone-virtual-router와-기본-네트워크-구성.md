@@ -29,15 +29,15 @@
 방화벽에는 관리자용 길(관리 포트)과 사용자 트래픽 길(ethernet 포트)이 따로 있다. 그래서 하나가 고장 나도 다른 하나는 멀쩡할 수 있다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart TB
-    subgraph M["⚙️ 관리 길"]
+    subgraph M["⚙️<br/>관리 길"]
         direction LR
-        ADM("👩‍💻 관리자"):::pc --> MG("관리 포트<br/>관리용 게이트웨이"):::srv
+        ADM("👩‍💻<br/>관리자"):::pc --> MG("관리 포트<br/>관리용 게이트웨이"):::srv
     end
-    subgraph D["📦 데이터 길"]
+    subgraph D["📦<br/>데이터 길"]
         direction LR
-        USR("💻 사용자"):::pc --> ETH("🛡️ ethernet 포트"):::fw --> VR("🧭 Virtual Router<br/>기본 경로 0.0.0.0/0"):::srv
+        USR("💻<br/>사용자"):::pc --> ETH("🛡️<br/>ethernet 포트"):::fw --> VR("🧭<br/>Virtual Router<br/>기본 경로 0.0.0.0/0"):::srv
     end
     M ~~~ D
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
@@ -69,13 +69,13 @@ flowchart TB
 방화벽은 패킷이 오면 두 번 판단한다. 먼저 "어디로 보낼지"(라우팅), 그 다음 "보내도 되는지"(보안 정책). 그래서 <mark>**경로가 있어도 보안 정책에서 허용하지 않으면 막힌다.**</mark>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A(["📦 패킷"]):::pc --> B{"🧭 경로 있나?"}:::srv
-    B -->|"없음"| X1(["🗑️ 버림"]):::bad
-    B -->|"있음"| C{"🛡️ 정책 허용?"}:::fw
-    C -->|"아니오"| X2(["🗑️ 버림"]):::bad
-    C -->|"예"| OK(["✅ 전달"]):::net
+    A(["📦<br/>패킷"]):::pc --> B{"🧭<br/>경로 있나?"}:::srv
+    B -->|"없음"| X1(["🗑️<br/>버림"]):::bad
+    B -->|"있음"| C{"🛡️<br/>정책 허용?"}:::fw
+    C -->|"아니오"| X2(["🗑️<br/>버림"]):::bad
+    C -->|"예"| OK(["✅<br/>전달"]):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
