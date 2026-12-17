@@ -32,9 +32,9 @@
 택배로 비유하면 IP는 최종 받는 사람 주소, MAC은 지금 구간의 다음 배달 기사, 포트는 그 집의 몇 호실이다. IP는 처음부터 끝까지 그대로지만 <mark>**MAC은 라우터를 지날 때마다 바뀐다.**</mark>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    IP("🌐 IP<br/>최종 받는 사람 주소<br/>끝까지 그대로"):::net ~~~ MAC("🚚 MAC<br/>이번 구간 배달 기사<br/>구간마다 바뀜"):::srv ~~~ PORT("🚪 포트<br/>그 집의 몇 호실"):::pc
+    IP("🌐<br/>IP<br/>최종 받는 사람 주소<br/>끝까지 그대로"):::net ~~~ MAC("🚚<br/>MAC<br/>이번 구간 배달 기사<br/>구간마다 바뀜"):::srv ~~~ PORT("🚪<br/>포트<br/>그 집의 몇 호실"):::pc
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -49,13 +49,13 @@ flowchart LR
 3. <mark>**다르면 → 게이트웨이 MAC을 ARP로 찾아서 라우터에 넘김**</mark>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A(["📦 보낼 패킷"]):::pc --> Q{"목적지가<br/>같은 네트워크?"}:::srv
-    Q -->|"예"| B("🔎 상대 MAC을 ARP로"):::net
-    Q -->|"아니오"| D("🔎 게이트웨이 MAC을 ARP로"):::fw
-    B --> C(["📨 직접 전송"]):::net
-    D --> E(["🔀 라우터에 넘김"]):::fw
+    A(["📦<br/>보낼 패킷"]):::pc --> Q{"목적지가<br/>같은 네트워크?"}:::srv
+    Q -->|"예"| B("🔎<br/>상대 MAC을 ARP로"):::net
+    Q -->|"아니오"| D("🔎<br/>게이트웨이 MAC을 ARP로"):::fw
+    B --> C(["📨<br/>직접 전송"]):::net
+    D --> E(["🔀<br/>라우터에 넘김"]):::fw
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -86,9 +86,9 @@ TCP는 연결을 먼저 맺고(SYN, SYN-ACK, ACK) 받았는지 확인하면서 �
 <mark>**아래 계층부터: 케이블·링크 → IP·마스크·게이트웨이 → ARP → 라우팅 → 방화벽 → 포트·서비스**</mark>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("🔌 케이블·링크"):::pc --> B("🔢 IP·마스크·GW"):::pc --> C("🔎 ARP"):::srv --> D("🗺️ 라우팅"):::srv --> E("🛡️ 방화벽"):::fw --> F("🚪 포트·서비스"):::net
+    A("🔌<br/>케이블·링크"):::pc --> B("🔢<br/>IP·마스크·GW"):::pc --> C("🔎<br/>ARP"):::srv --> D("🗺️<br/>라우팅"):::srv --> E("🛡️<br/>방화벽"):::fw --> F("🚪<br/>포트·서비스"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

@@ -48,9 +48,9 @@
 Hello로 이웃을 찾는다 → 이웃과 지도 정보(LSA)를 교환한다 → 모두 같은 지도를 갖는다 → 각자 최단 경로를 계산한다(SPF)
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    A("👋 Hello<br/>이웃 찾기"):::pc --> B("🗺️ LSA 교환<br/>지도 나누기"):::srv --> C("📚 모두 같은 지도"):::srv --> D("🧮 SPF<br/>최단 경로 계산"):::fw --> E("✅ 라우팅 표"):::net
+    A("👋<br/>Hello<br/>이웃 찾기"):::pc --> B("🗺️<br/>LSA 교환<br/>지도 나누기"):::srv --> C("📚<br/>모두 같은 지도"):::srv --> D("🧮<br/>SPF<br/>최단 경로 계산"):::fw --> E("✅<br/>라우팅 표"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -79,16 +79,16 @@ flowchart LR
 라우터가 많으면 지도가 커져서 계산이 무거워진다. 구역을 나누면 구역 안의 자세한 변화는 그 안에서만 처리한다. <mark>**모든 Area는 Area 0에 붙어야 한다.**</mark>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    subgraph A0["⭐ Area 0 백본"]
-        R1("🔀 R1"):::fw --- R2("🔀 R2"):::fw
+    subgraph A0["⭐<br/>Area 0 백본"]
+        R1("🔀<br/>R1"):::fw --- R2("🔀<br/>R2"):::fw
     end
     subgraph A1["Area 1"]
-        R3("🔀 R3"):::pc
+        R3("🔀<br/>R3"):::pc
     end
     subgraph A2["Area 2"]
-        R4("🔀 R4"):::srv
+        R4("🔀<br/>R4"):::srv
     end
     R1 --- R3
     R2 --- R4

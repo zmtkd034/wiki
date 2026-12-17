@@ -52,14 +52,14 @@ OSPF는 회사 안에서 모든 라우터가 같은 지도를 가지는 방식�
 - **iBGP**: 같은 회사 라우터끼리. 루프백으로 이웃을 맺고(update-source), 끊기지 않게 한다
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    subgraph C1["🏢 우리 회사 AS"]
+    subgraph C1["🏢<br/>우리 회사 AS"]
         direction LR
-        B("🔀 내부 라우터"):::pc -.-|"iBGP"| A("🔀 경계 라우터"):::pc
+        B("🔀<br/>내부 라우터"):::pc -.-|"iBGP"| A("🔀<br/>경계 라우터"):::pc
     end
-    subgraph C2["📡 통신사 AS"]
-        ISP("🔀 ISP 라우터"):::srv
+    subgraph C2["📡<br/>통신사 AS"]
+        ISP("🔀<br/>ISP 라우터"):::srv
     end
     A ---|"eBGP"| ISP
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
@@ -76,9 +76,9 @@ iBGP로 받은 경로는 다른 iBGP 이웃에게 다시 넘기지 않는 규칙
 Idle → Connect → Active → OpenSent → OpenConfirm → **Established**가 되면 성공이다. <mark>**Active는 "활발히 잘 됨"이 아니라 연결을 계속 시도 중이라는 뜻**</mark>이다. 이웃 IP로 ping부터 해본다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    I("Idle"):::bad --> C("Connect"):::srv --> AC("Active ⚠️<br/>재시도 중"):::fw --> OS("OpenSent"):::srv --> OC("OpenConfirm"):::srv --> E("✅ Established"):::net
+    I("Idle"):::bad --> C("Connect"):::srv --> AC("Active ⚠️<br/>재시도 중"):::fw --> OS("OpenSent"):::srv --> OC("OpenConfirm"):::srv --> E("✅<br/>Established"):::net
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940
@@ -102,13 +102,13 @@ flowchart LR
 - **Core**: 빠르게 전달만
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart TB
-    CORE("⚡ Core<br/>빠르게 전달만"):::fw --- D1("🧭 Distribution<br/>정책·ACL"):::srv
-    CORE --- D2("🧭 Distribution"):::srv
-    D1 --- A1("🔌 Access"):::pc
-    D1 --- A2("🔌 Access"):::pc
-    D2 --- A3("🔌 Access"):::pc
+    CORE("⚡<br/>Core<br/>빠르게 전달만"):::fw --- D1("🧭<br/>Distribution<br/>정책·ACL"):::srv
+    CORE --- D2("🧭<br/>Distribution"):::srv
+    D1 --- A1("🔌<br/>Access"):::pc
+    D1 --- A2("🔌<br/>Access"):::pc
+    D2 --- A3("🔌<br/>Access"):::pc
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
     classDef fw fill:#FFE8EC,stroke:#F2A7B6,stroke-width:2px,color:#6B2E3A,rx:16,ry:16
     classDef net fill:#E9F7EF,stroke:#9AD6B0,stroke-width:2px,color:#2E5940

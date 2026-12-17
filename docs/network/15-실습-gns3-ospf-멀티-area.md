@@ -10,16 +10,16 @@
 - 주소 규칙: 끝자리 = 라우터 번호, 루프백은 번호 네 번 (R3 → 3.3.3.3)
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif','fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':50,'rankSpacing':70}}}%%
+%%{init: {'theme':'base','themeVariables':{'fontSize':'14px','primaryColor':'#FFF4E6','primaryBorderColor':'#F4C38A','primaryTextColor':'#5B4636','lineColor':'#B8A9C9','edgeLabelBackground':'#FFFFFF','clusterBkg':'#F7F3FF','clusterBorder':'#D9CCF2'},'flowchart':{'curve':'basis','padding':18,'nodeSpacing':60,'rankSpacing':110}}}%%
 flowchart LR
-    subgraph A0["⭐ Area 0"]
+    subgraph A0["⭐<br/>Area 0"]
         direction LR
-        R1("🔀 R1"):::fw --- R2("🔀 R2"):::fw --- R3("🔀 R3 · ABR"):::srv
+        R1("🔀<br/>R1"):::fw --- R2("🔀<br/>R2"):::fw --- R3("🔀<br/>R3 · ABR"):::srv
     end
     subgraph A100["Area 100"]
-        SW("🔌 스위치"):::bad --- R4("🔀 R4"):::pc
-        SW --- R5("🔀 R5"):::pc
-        SW --- R6("🔀 R6"):::pc
+        SW("🔌<br/>스위치"):::bad --- R4("🔀<br/>R4"):::pc
+        SW --- R5("🔀<br/>R5"):::pc
+        SW --- R6("🔀<br/>R6"):::pc
     end
     R3 --- SW
     classDef pc fill:#E8F4FD,stroke:#8EC5E8,stroke-width:2px,color:#2F4858,rx:16,ry:16
